@@ -1,0 +1,861 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=2.55cm,right=2.35cm,top=2.35cm,bottom=2.35cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{ragged2e}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\emergencystretch=2em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\su}{\mathfrak{su}}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\ip}[2]{\langle #1, #2 \rangle}
+\newcommand{\Qavg}{Q_{\mathrm{avg}}}
+\newcommand{\Qline}{Q_{\mathrm{line}}}
+\newcommand{\Fluct}{\mathrm{Fluct}}
+\newcommand{\curl}{\mathrm{curl}}
+\newcommand{\divg}{\mathrm{div}}
+
+\title{\bfseries The Volume-Uniform Poincar\'e Walls: Exact Block-Map Reconciliation, Weight-Invariant Quadratic Obstructions, Constructive Block-Neumann Closure, and Thermodynamic Combes--Thomas Decay in Lattice Yang--Mills}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 8, 2026\\[4pt]
+\small AIRR.SCIENCE Record \href{https://airr.science/papers/ARR-2026-3Q0VH7PMNV8C9VQE/}{\texttt{ARR-2026-3Q0VH7PMNV8C9VQE}} (Version 2)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish the exact two-sided scaling law---both sharp lower obstructions and constructive dimension-free upper bounds---for weighted block-Poincar\'e inequalities on $\su(N_c)$-valued $1$-cochains over the $d$-dimensional periodic lattice torus $\Lambda_N = (\Z/N\Z)^d$ with block scale $L \ge 1$ and coarse volume $N' = N/L \ge 1$.
+For the discrete Hodge Laplacian $K_0 = \curl^\dagger\curl + \divg^\dagger\divg$ and Balaban's transversely averaged block operator $(\Qavg A)(y,k) = L^{-(d-1)}\sum_{r \in B_L} A(Ly+r,k)$, we analyze the weighted block-Poincar\'e inequality
+$\norm{A}^2 \le C_P\bigl(\ip{A}{K_0 A} + w\,\norm{\Qavg A}^2\bigr)$.
+This completely self-contained Version~2 upgrade of \texttt{ARR-2026-3Q0VH7PMNV8C9VQE} resolves all normalization ambiguities and external dependencies of Version~1 and delivers five main advances:
+(i)~\emph{Exact block-map reconciliation}: we prove the sharp operator-norm bounds $\norm{\Qavg A}^2 \le L^{2-d}\norm{A}^2$ and $\norm{\Qline A}^2 \le L\norm{A}^2$ for the single-line sum $(\Qline A)(y,k) = \sum_{r_k=0}^{L-1} A(Ly+r_k e_k,k)$, together with an explicit counterexample ($\norm{A}^2=L$, $\norm{\Qline A}^2=L^2$) demonstrating why transverse averaging in $\Qavg$ is mandatory for $L^{-1}$-contraction in $d \ge 3$;
+(ii)~\emph{Concrete $\su(N_c)$ and discrete Bochner--Weitzenb\"ock identity}: $\ip{A}{K_0 A} = \frac{1}{2}\norm{\curl\,A}^2 + \norm{\divg\,A}^2 = \mathcal{E}_{\mathrm{Dir}}(A)$ identically on $\Lambda_N$;
+(iii)~\emph{Weight-invariant sharp quadratic kernel walls (Wall~3A and Wall~3B)}: extending the constant-sector Wall~1 ($C_P \ge L^{d-2}/w$) and half-period square-wave Wall~2 ($C_P \ge L/9$ at $w=1, d\ge 3$), we construct explicit algebraic witnesses inside $\Fluct \cap \ker \Qavg \cap \ker \Qline$ forcing $C_P \ge L(L+2)/48$ (all $L=2M\ge 4, N'\ge 1, w\ge 0$) and $C_P \ge L(L+1)/12$ (all $L\ge 2$, even $N'$, $w\ge 0$), proving that \emph{no} scalar rescaling $w \ge 0$ of $Q$ removes the $\Omega(L^2)$ wall as $L \to \infty$; an exact discrete Fourier analysis closes the sharp optimum for even $N'$ as $C_P^*(d,L,2K';w) = \max\bigl(L^{d-2}/w,\,(4\sin^2(\pi/(2L)))^{-1}\bigr)$;
+(iv)~\emph{Constructive dimension-free block-Neumann upper bound and exact closure}: via $1$D path telescoping and zero-$d$-loss $d$-cube tensorization, we prove $\norm{A}^2 \le \frac{L^2-(L\bmod 2)}{8}\ip{A}{K_0 A} + L^{d-2}\norm{\Qavg A}^2$ uniformly for all $d, L, N' \ge 1$, giving exact machine-checked closure $C_P^* = 1/2$ at $L=2$ and $C_P^* = 1$ at $L=3$ (even $N'$, $w \ge L^{d-2}$);
+(v)~\emph{Self-contained ordered-field Combes--Thomas engine}: at Balaban's weight $w = L^{d-2}$, the gauge-fixed covariance $K_{L,w,a} = K_0 + aw\,\Qavg^\dagger\Qavg$ obeys $N'$-uniform coercivity $c = \min(1,a)/\max(1,(L^2-(L\bmod 2))/8)$ and off-diagonal row-sum bound $B_{\mathrm{off}} = 2d+a$ with $\ell^\infty$-range $R = \max(1,L-1)$, yielding an explicit $N'$-uniform rational tilt base $\lambda = (1-\delta)^{-1} > 1$ for exponential Green-function decay.
+All algebraic, matricial $\su(N_c)$, Bochner--Weitzenb\"ock, Wall~1/2/3A/3B, block-Neumann, and Combes--Thomas theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 (40 audited theorems, \texttt{-DwarningAsError=true}, 0~\texttt{sorry}, 0~\texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), corroborated by an AST-audited zero-float exact rational Python/SymPy suite (5 suites, 6/6 \texttt{pytest -W error}).
+\end{abstract}
+
+\noindent\textbf{Keywords:} Lattice Yang--Mills; Balaban renormalization group; discrete Hodge Laplacian; block-Poincar\'e inequality; discrete Bochner--Weitzenb\"ock identity; Combes--Thomas exponential decay; Lean~4 formal verification.
+
+\section{Introduction and Summary of Version~2 Advances}
+\label{sec:intro}
+
+A foundational analytic ingredient in Balaban's constructive renormalization-group (RG) program for non-Abelian lattice Yang--Mills theory~\cite{balaban1984propagators,balaban1985averaging,balaban1987renormalization,balaban1988convergent,dimock2013ultraviolet,federbush1986phase} is uniform coercivity and exponential Green-function decay for the gauge-fixed fluctuation covariance on a fine periodic lattice $\Lambda_N = (\Z/N\Z)^d$ partitioned into $N'^d$ cubic blocks of side length $L$ ($N = LN'$).
+In a single blocking step at fixed block scale $L$ (for example $L = 2$ or $L = 3$), one fixes block-averaged gauge variables $QA$ and inverts the background-field fluctuation operator $K_{L,w,a} = K_0 + aw\,Q^\dagger Q$, where $K_0 = \curl^\dagger\curl + \divg^\dagger\divg$ is the discrete Hodge Laplacian on $\su(N_c)$-valued $1$-cochains, $a > 0$ is a gauge-fixing/mass parameter, and $w > 0$ is a coarse-norm scaling weight.
+To drive a Combes--Thomas exponential decay estimate~\cite{combes1973asymptotic} on $K_{L,w,a}^{-1}$ with rate independent of the thermodynamic lattice volume $N'^d$, one requires a \emph{weighted block-Poincar\'e inequality}:
+\begin{equation}
+  \label{eq:weighted-poincare}
+  \norm{A}^2 \;\le\; C_P\Bigl(\ip{A}{K_0 A} + w\,\norm{Q A}^2\Bigr),
+  \qquad \forall\, A \in \Omega^1(\Lambda_N; \su(N_c)).
+\end{equation}
+
+Two sharply distinct asymptotic regimes emerge when one asks whether $C_P$ can be taken ``volume-uniform'':
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Thermodynamic limit ($N' \to \infty$ at fixed block scale $L$):} A genuine \emph{positive} $N'$-uniform bound holds---provided the coarse block norm carries Balaban's scaling weight $w = L^{d-2}$ (removing the constant-mode obstruction)---and yields an $N'$-uniform Combes--Thomas exponential decay rate $\lambda(d,L,a) > 1$ for $K_{L,w,a}^{-1}$.
+  \item \textbf{Large-block limit ($L \to \infty$):} An \emph{irremovable quadratic obstruction} $C_P = \Omega(L^2)$ emerges inside the joint kernel $\Fluct(\Lambda_N) \cap \ker \Qavg \cap \ker \Qline$ of zero-mean fluctuation modes that simultaneously annihilate both block-averaging operators. Consequently, \emph{no} scalar weight $w \ge 0$ (even $w \to +\infty$, i.e., the hard constraint $QA = 0$) can yield an $L$-uniform coercivity constant.
+\end{enumerate}
+
+\subsection{Resolution of All Version~1 Issues}
+Version~1 of this record (\texttt{ARR-2026-3Q0VH7PMNV8C9VQE}~\cite{eriksson2026poincarev1}) established the unweighted constant-sector obstruction ($C_P \ge L^{d-2}$) and the unweighted half-period square-wave obstruction ($C_P \ge L/9$ for $d \ge 3$) for $\Qavg$, backed by an external Mathlib-dependent repository. Post-deposit review identified two substantive defects in Version~1:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \emph{Block-map normalization mismatch:} Section~2 of Version~1 wrote a literal single-line sum $(QA)(y,k) = \sum_{r_k=0}^{L-1} A(Ly+r_k e_k, k)$ without transverse averaging over the $L^{d-1}$ transverse coordinates, whereas Theorem~7.4 of Version~1 asserted $\norm{QA}^2 \le L^{-1}\norm{A}^2$ (which is false for the single-line sum and holds instead for the transversely averaged block map $\Qavg$).
+  \item \emph{Incomplete spectral and Combes--Thomas closure:} Version~1 left open whether a coarse-norm rescaling $w = L^{d-2}$ could eliminate the fluctuation-sector obstruction as $L \to \infty$, omitted the explicit definition of the operator $K_{L,w,a}$ and its Combes--Thomas constants $(R, B_{\mathrm{off}}, c, \lambda)$, and depended on external unbundled Lean/Mathlib code.
+\end{enumerate}
+
+This Version~2 manuscript is completely self-contained and closes every item:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Exact Block-Map Reconciliation ($\Qavg$ vs.\ $\Qline$, Section~\ref{sec:blockmaps}):} Both operators are defined in explicit coordinates; both sharp operator-norm bounds ($\norm{\Qavg A}^2 \le L^{2-d}\norm{A}^2$ and $\norm{\Qline A}^2 \le L\norm{A}^2$) are proved; and an explicit counterexample ($\norm{A}^2 = L, \norm{\Qline A}^2 = L^2$) exhibits the failure of $L^{-1}$-contraction for $\Qline$.
+  \item \textbf{Concrete Matricial $\su(N_c)$ and Discrete Bochner--Weitzenb\"ock Identity (Section~\ref{sec:setup}):} We construct the concrete Gell-Mann/Cartan orthonormal basis of $\su(N_c)$ ($\dim_\R \su(N_c) = N_c^2 - 1$, positive-definite trace inner product, unitary conjugation isometry, non-vacuity $\iff N_c \ge 2$) and prove $\ip{A}{K_0 A} = \frac{1}{2}\norm{\curl\,A}^2 + \norm{\divg\,A}^2 = \mathcal{E}_{\mathrm{Dir}}(A)$ identically on $\Lambda_N$.
+  \item \textbf{Weight-Invariant Sharp $\Omega(L^2)$ Kernel Walls and Exact Fourier Closure (Section~\ref{sec:wall3}):} Extending Wall~1 ($C_P \ge L^{d-2}/w$) and Wall~2 ($C_P \ge L/9$ at $w=1, d\ge 3$) in Section~\ref{sec:walls12}, we construct two explicit algebraic witnesses in $\Fluct \cap \ker \Qavg \cap \ker \Qline$: a period-$L$ triangle wave forcing $C_P \ge L(L+2)/48$ for all $N'\ge 1, w\ge 0$ (Wall~3A), and an anti-periodic block ramp forcing $C_P \ge L(L+1)/12$ for all $L\ge 2$, even $N'$, $w\ge 0$ (Wall~3B). An exact discrete Fourier analysis closes the optimal constant for even $N'$ as
+  \[
+    C_P^*(d, L, 2K'; w) \;=\; \max\!\left(\frac{L^{d-2}}{w},\;\frac{1}{4\sin^2(\pi/(2L))}\right).
+  \]
+  \item \textbf{Constructive Block-Neumann Upper Bound and Exact Machine-Checked Closure at $L=2,3$ (Section~\ref{sec:upper}):} Using $1$D path telescoping and zero-$d$-loss $d$-cube tensorization, we prove $\norm{A}^2 \le \frac{L^2-(L\bmod 2)}{8}\ip{A}{K_0 A} + L^{d-2}\norm{\Qavg A}^2$ uniformly in all $d, L, N' \ge 1$. At Balaban weight $w = L^{d-2}$, this yields the dimension- and volume-independent upper constant $C_{\mathrm{upper}} = \max\bigl(1, (L^2-(L\bmod 2))/8\bigr)$, which matches Wall~3B identically at $L=2$ ($C_P^* = 1/2$) and $L=3$ ($C_P^* = 1$).
+  \item \textbf{Self-Contained Ordered-Field Combes--Thomas Engine (Section~\ref{sec:ct}):} We define $K_{L,w,a} = K_0 + aw\,\Qavg^\dagger\Qavg$ explicitly, establish its exact $\ell^\infty$-range $R = \max(1, L-1)$ and off-diagonal row-sum bound $B_{\mathrm{off}} = 2d + awL^{2-d}$ ($= 2d+a$ at $w = L^{d-2}$), and prove an abstract ordered-field Combes--Thomas kernel decay theorem yielding an explicit $N'$-uniform rational tilt base $\lambda = (1-\delta)^{-1} > 1$ without transcendental functions.
+  \item \textbf{Standalone Zero-Mathlib Formalization and Zero-Float Exact Audit (Section~\ref{sec:formal}):} All algebraic, matricial, Bochner--Weitzenb\"ock, Wall~1/2/3A/3B, block-Neumann, and Combes--Thomas theorems are verified in standalone Lean~4.36.0 (40 audited theorems across two zero-Mathlib modules, \texttt{-DwarningAsError=true}, 0~\texttt{sorry}, 0~\texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), corroborated by an AST-audited zero-float exact rational Python/SymPy suite. This study contributes to an ongoing formally verified lattice-gauge program~\cite{eriksson2026arealaw,eriksson2026rootedtrees,eriksson2026amos,eriksson2026su2_2d,eriksson2026catalan,eriksson2026mastermap}.
+\end{itemize}
+
+\begin{remark}[Explicit Scope and Non-Claims]
+\label{rem:scope}
+This paper establishes sharp algebraic and spectral obstructions, constructive upper bounds, and $N'$-uniform Combes--Thomas Green-function decay for the \emph{flat Abelianized / background-zero} discrete Hodge covariance $K_{L,w,a} = K_0 + aw\,\Qavg^\dagger\Qavg$ acting on $\su(N_c)$-valued $1$-cochains over the finite periodic torus $\Lambda_N = (\Z/N\Z)^d$.
+We make \textbf{no} claim regarding: (a)~existence of a four-dimensional continuum Yang--Mills theory or mass gap~\cite{glimm1987quantum}; (b)~coercivity of the nonlinear interacting Wilson Hessian around arbitrary curved lattice gauge backgrounds; or (c)~convergence of multi-step Balaban RG trajectories across infinitely many scales. Our theorems delineate precisely what flat block-Poincar\'e inequalities can deliver (thermodynamic $N'$-uniformity at fixed $L$ with Balaban weight $w = L^{d-2}$) and what they cannot ($L$-uniformity as $L \to \infty$ for any scalar weight $w \ge 0$).
+\end{remark}
+
+\section{Discrete Lattice Geometry, Matricial \texorpdfstring{$\su(N_c)$}{su(Nc)} Model, and Discrete Bochner--Weitzenb\"ock Identity}
+\label{sec:setup}
+
+\subsection{Lattice Torus, Block Decomposition, and $1$-Cochains}
+Fix integers $d \ge 1$, $L \ge 1$, $N' \ge 1$, and set $N = L N'$.
+Let $\Lambda_N = (\Z/N\Z)^d$ denote the fine periodic $d$-torus of volume $|\Lambda_N| = N^d$, $\Lambda_{N'} = (\Z/N'\Z)^d$ the coarse torus of volume $N'^d$, and $B_L = \{0,1,\dots,L-1\}^d$ the cubic block of volume $L^d$.
+Every fine site $x \in \Lambda_N$ admits a unique block decomposition
+\begin{equation}
+  \label{eq:block-decomp}
+  x = L y + r \pmod{N}, \qquad y \in \Lambda_{N'},\; r \in B_L.
+\end{equation}
+For each coordinate direction $j \in \{0,\dots,d-1\}$, let $e_j$ be the $j$-th standard unit vector and define the forward and backward periodic shifts on $\Lambda_N$:
+\[
+  (\tau_j x)_i = (x_i + \delta_{ij}) \bmod N, \qquad (\tau_j^{-1} x)_i = (x_i + N - \delta_{ij}) \bmod N.
+\]
+The forward and backward finite-difference operators on any lattice field $f$ are
+\[
+  (\partial_j f)(x) = f(\tau_j x) - f(x), \qquad (\partial_j^* f)(x) = f(\tau_j^{-1} x) - f(x).
+\]
+By periodicity of $\Lambda_N$, summation by parts yields
+\begin{equation}
+  \label{eq:sbp}
+  \sum_{x \in \Lambda_N} (\partial_j f)(x)\, g(x)
+  \;=\; \sum_{x \in \Lambda_N} f(x)\, \bigl(g(\tau_j^{-1} x) - g(x)\bigr)
+  \;=\; \sum_{x \in \Lambda_N} f(x)\, (\partial_j^* g)(x),
+\end{equation}
+so $\partial_j^\dagger = \partial_j^*$ and $(\partial_j^\dagger \partial_j f)(x) = 2f(x) - f(\tau_j x) - f(\tau_j^{-1} x) = -(\Delta_j f)(x)$.
+
+\subsection{Concrete Matricial \texorpdfstring{$\su(N_c)$}{su(Nc)} Lie Algebra Model}
+To ground the color fiber concretely rather than using an abstract $\R^m$ placeholder, consider the real Lie algebra $\su(N_c) = \{X \in \C^{N_c \times N_c} : X^\dagger = -X,\; \mathrm{Tr}(X) = 0\}$ equipped with the positive-definite invariant trace inner product
+\begin{equation}
+  \label{eq:trace-ip}
+  \ip{X}{Y}_{\su(N_c)} := \mathrm{Tr}(X^\dagger Y) = -\mathrm{Tr}(X Y).
+\end{equation}
+Let $E_{ab} \in \C^{N_c \times N_c}$ denote the elementary matrix with $1$ at $(a,b)$ and $0$ elsewhere. Define the skew-Hermitian Gell-Mann/Cartan generators:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item For $0 \le a < b < N_c$: $S_{ab} = \frac{i}{\sqrt{2}}(E_{ab} + E_{ba})$ and $A_{ab} = \frac{1}{\sqrt{2}}(E_{ab} - E_{ba})$ (giving $2\binom{N_c}{2} = N_c(N_c-1)$ off-diagonal generators);
+  \item For $1 \le r \le N_c - 1$: $H_r = \frac{i}{\sqrt{r(r+1)}}\Bigl(\sum_{a=0}^{r-1} E_{aa} - r E_{rr}\Bigr)$ (giving $N_c - 1$ diagonal Cartan generators).
+\end{itemize}
+
+\begin{proposition}[Concrete $\su(N_c)$ Realization and Non-Vacuity]
+\label{prop:sun}
+For every integer $N_c \ge 1$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item The family $\{S_{ab}, A_{ab}\}_{a<b} \cup \{H_r\}_{1 \le r < N_c}$ is an orthonormal basis of $(\su(N_c), \ip{\cdot}{\cdot}_{\su(N_c)})$ of real dimension $m = \dim_\R \su(N_c) = N_c^2 - 1$.
+  \item Every unitary matrix $U \in \mathrm{U}(N_c)$ acts isometrically by conjugation: $\ip{U X U^\dagger}{U Y U^\dagger}_{\su(N_c)} = \ip{X}{Y}_{\su(N_c)}$.
+  \item The fiber is non-trivial ($m \ge 1$) if and only if $N_c \ge 2$ (for $N_c = 1$, $\su(1) = \{0\}$).
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Each generator obeys $X^\dagger = -X$ and $\mathrm{Tr}(X) = 0$ by direct inspection. For $a<b$, $\mathrm{Tr}(S_{ab}^\dagger S_{ab}) = \frac{1}{2}\mathrm{Tr}((E_{ab}+E_{ba})^2) = 1$, $\mathrm{Tr}(A_{ab}^\dagger A_{ab}) = \frac{1}{2}\mathrm{Tr}(-(E_{ab}-E_{ba})^2) = 1$, and $\mathrm{Tr}(S_{ab}^\dagger A_{ab}) = 0$. For $1 \le r \le N_c-1$, $\mathrm{Tr}(H_r^\dagger H_r) = \frac{r + r^2}{r(r+1)} = 1$, while for $r < s$, $\mathrm{Tr}(H_r^\dagger H_s) = \frac{r - r}{\sqrt{r(r+1)s(s+1)}} = 0$. Off-diagonal and diagonal generators have disjoint matrix supports and are therefore orthogonal. The cardinality is $N_c(N_c-1) + (N_c-1) = N_c^2 - 1$. Cyclicity of the trace gives $\mathrm{Tr}((UXU^\dagger)^\dagger(UYU^\dagger)) = \mathrm{Tr}(U X^\dagger Y U^\dagger) = \mathrm{Tr}(X^\dagger Y)$. Finally, $N_c^2 - 1 \ge 1 \iff N_c \ge 2$.
+\end{proof}
+
+In our standalone Lean~4.36.0 formalization (\texttt{PoincareWallsCore.lean}, Section~2), we verify the algebraic $\su(N_c)$ matrix space over any linearly ordered field $F$ (representing $\C = F \times F$ without square roots using exact unnormalized generators with squared norms $2$ and $r(r+1)$), proving $\dim_\R \su(N_c) = N_c^2 - 1$, positive-definiteness of $\mathrm{Tr}(X^\dagger X)$, unitary conjugation isometry, and non-vacuity iff $N_c \ge 2$.
+Identifying $\Omega^1(\Lambda_N; \su(N_c))$ isometrically with functions $A : \Lambda_N \times \{0,\dots,d-1\} \to F^m$ ($m = N_c^2 - 1$), we equip $\Omega^1(\Lambda_N; F^m)$ with the Euclidean inner product and squared norm
+\[
+  \ip{A}{B} := \sum_{x \in \Lambda_N} \sum_{k=0}^{d-1} \sum_{c=0}^{m-1} A(x,k)_c B(x,k)_c,
+  \qquad \norm{A}^2 := \ip{A}{A}.
+\]
+The \emph{fluctuation sector} is the codimension-$dm$ subspace of zero-spatial-mean $1$-cochains:
+\begin{equation}
+  \label{eq:fluct}
+  \Fluct(\Lambda_N) := \left\{A \in \Omega^1(\Lambda_N; F^m) : \sum_{x \in \Lambda_N} A(x,k)_c = 0 \;\; \forall\, k, c\right\}.
+\end{equation}
+
+\subsection{Discrete Hodge Laplacian and Bochner--Weitzenb\"ock Identity}
+For $A \in \Omega^1(\Lambda_N; F^m)$, define the discrete exterior derivative ($\curl$) on plaquettes $(x, j, k)$ and discrete codifferential ($\divg$) on sites $x$ by
+\begin{equation}
+  \label{eq:curl-div}
+  (\curl\,A)(x, j, k) := \partial_j A(x, k) - \partial_k A(x, j),
+  \qquad
+  (\divg\,A)(x) := \sum_{j=0}^{d-1} \partial_j^* A(x, j),
+\end{equation}
+and define the discrete Hodge energy and Dirichlet energy by
+\begin{align}
+  \ip{A}{K_0 A} &:= \frac{1}{2} \sum_{x \in \Lambda_N} \sum_{j,k=0}^{d-1} \norm{(\curl\,A)(x,j,k)}^2 + \sum_{x \in \Lambda_N} \norm{(\divg\,A)(x)}^2, \label{eq:hodge-def}\\
+  \mathcal{E}_{\mathrm{Dir}}(A) &:= \sum_{x \in \Lambda_N} \sum_{j,k=0}^{d-1} \norm{\partial_j A(x,k)}^2. \label{eq:dir-def}
+\end{align}
+
+\begin{theorem}[Discrete Bochner--Weitzenb\"ock Identity on $\Lambda_N$]
+\label{thm:bochner}
+For every $d \ge 1$, $N \ge 1$, $m \ge 0$, and every $1$-cochain $A \in \Omega^1(\Lambda_N; F^m)$,
+\begin{equation}
+  \label{eq:bochner}
+  \ip{A}{K_0 A} \;=\; \frac{1}{2}\norm{\curl\,A}^2 + \norm{\divg\,A}^2 \;=\; \mathcal{E}_{\mathrm{Dir}}(A).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Expanding the square in $\frac{1}{2}\norm{\curl\,A}^2$ and relabeling $(j,k)$ in the diagonal terms gives
+\[
+  \frac{1}{2}\sum_{x,j,k} \norm{\partial_j A(x,k) - \partial_k A(x,j)}^2
+  = \mathcal{E}_{\mathrm{Dir}}(A) - \sum_{x,j,k} \ip{\partial_j A(x,k)}{\partial_k A(x,j)}.
+\]
+Since the periodic shifts $\tau_j$ and $\tau_k$ commute on $\Lambda_N$, $\partial_j^* \partial_k = \partial_k \partial_j^*$. Applying periodic summation by parts~\eqref{eq:sbp} twice for each fixed pair $(j,k)$ gives
+\begin{align*}
+  \sum_{x \in \Lambda_N} \ip{\partial_j A(x,k)}{\partial_k A(x,j)}
+  &= \sum_{x \in \Lambda_N} \ip{A(x,k)}{\partial_j^* \partial_k A(x,j)}
+   = \sum_{x \in \Lambda_N} \ip{A(x,k)}{\partial_k \partial_j^* A(x,j)} \\
+  &= \sum_{x \in \Lambda_N} \ip{\partial_k^* A(x,k)}{\partial_j^* A(x,j)}.
+\end{align*}
+Summing over $j,k \in \{0,\dots,d-1\}$ yields $\sum_{x\in\Lambda_N} \norm{\sum_j \partial_j^* A(x,j)}^2 = \norm{\divg\,A}^2$. Thus the cross terms cancel identically, proving~\eqref{eq:bochner}.
+\end{proof}
+
+\section{Exact Block-Map Reconciliation: \texorpdfstring{$\Qavg$}{Q\_avg} versus \texorpdfstring{$\Qline$}{Q\_line}}
+\label{sec:blockmaps}
+
+To resolve the normalization mismatch of Version~1 transparently, we define both blocking operators $Q : \Omega^1(\Lambda_N; F^m) \to \Omega^1(\Lambda_{N'}; F^m)$ in explicit coordinates:
+
+\begin{definition}[Transversely Averaged Balaban Map $\Qavg$ vs.\ Single-Line Sum $\Qline$]
+\label{def:qmaps}
+For $y \in \Lambda_{N'}$ and $k \in \{0,\dots,d-1\}$, define:
+\begin{align}
+  (\Qavg A)(y, k) &:= \frac{1}{L^{d-1}} \sum_{r \in B_L} A(Ly + r, k), \label{eq:qavg-def}\\
+  (\Qline A)(y, k) &:= \sum_{r_k = 0}^{L-1} A(Ly + r_k e_k, k). \label{eq:qline-def}
+\end{align}
+\end{definition}
+Physically, $\Qavg$ averages the longitudinal line sum $\sum_{r_k=0}^{L-1} A(Ly + r_\perp + r_k e_k, k)$ over all $L^{d-1}$ transverse base points $r_\perp \in \{0,\dots,L-1\}^{d-1}$ inside the block $Ly + B_L$ (the Abelianization of Balaban's smeared block-averaging operator~\cite{balaban1985averaging}), whereas $\Qline$ retains only the single axial line $r_\perp = 0$. Their operator norms behave oppositely as $L$ grows:
+
+\begin{theorem}[Sharp Operator-Norm Bounds for $\Qavg$ and $\Qline$]
+\label{thm:q-norms}
+For every $d \ge 1$, $L \ge 1$, $N' \ge 1$, and every $A \in \Omega^1(\Lambda_N; F^m)$:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Transversely averaged map $\Qavg$:}
+  \begin{equation}
+    \label{eq:qavg-norm}
+    \norm{\Qavg A}^2 \;\le\; L^{2-d}\,\norm{A}^2
+    \qquad\text{(equivalently } L^d \norm{\Qavg A}^2 \le L^2 \norm{A}^2\text{)},
+  \end{equation}
+  with equality on every block-constant $1$-cochain. In particular, for all $d \ge 3$, $\norm{\Qavg A}^2 \le L^{-1}\norm{A}^2$.
+  \item \textbf{Single-line sum $\Qline$:}
+  \begin{equation}
+    \label{eq:qline-norm}
+    \norm{\Qline A}^2 \;\le\; L\,\norm{A}^2,
+  \end{equation}
+  with equality whenever $A$ is supported on axial lines $r_\perp = 0$ and constant along each line.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For~\eqref{eq:qavg-norm}, Cauchy--Schwarz over the $L^d$ sites $r \in B_L$ yields, for each $(y,k,c)$,
+\[
+  \Bigl(\sum_{r \in B_L} A(Ly+r,k)_c\Bigr)^2 \;\le\; L^d \sum_{r \in B_L} A(Ly+r,k)_c^2.
+\]
+Dividing by $(L^{d-1})^2 = L^{2d-2}$ gives $(\Qavg A)(y,k)_c^2 \le L^{2-d} \sum_{r \in B_L} A(Ly+r,k)_c^2$. Summing over $y \in \Lambda_{N'}$, $k$, and $c$ and invoking the block partition~\eqref{eq:block-decomp} proves~\eqref{eq:qavg-norm}. For $d \ge 3$, $L^{d-2} \ge L$ implies $L^{2-d} \le L^{-1}$.
+
+For~\eqref{eq:qline-norm}, Cauchy--Schwarz over the $L$ longitudinal indices $r_k \in \{0,\dots,L-1\}$ gives
+\[
+  \Bigl(\sum_{r_k=0}^{L-1} A(Ly+r_k e_k,k)_c\Bigr)^2
+  \;\le\; L \sum_{r_k=0}^{L-1} A(Ly+r_k e_k,k)_c^2
+  \;\le\; L \sum_{r \in B_L} A(Ly+r,k)_c^2.
+\]
+Summing over $(y,k,c)$ establishes~\eqref{eq:qline-norm}.
+\end{proof}
+
+\begin{theorem}[Explicit Counterexample to $L^{-1}$-Contraction for $\Qline$]
+\label{thm:qline-ce}
+Let $d \ge 1$, $L \ge 2$, $N' \ge 1$, and $m \ge 1$. Define $A_{\mathrm{ce}} \in \Omega^1(\Lambda_N; F^m)$ supported solely on the single axial segment $\{(r_0, 0, \dots, 0) : 0 \le r_0 < L\}$ in direction $k = 0$ and color $c = 0$:
+\[
+  A_{\mathrm{ce}}(x,k)_c := \begin{cases} 1 & \text{if } k=0,\; c=0,\; x_0 < L,\; x_j = 0 \;\forall\, j \ge 1,\\ 0 & \text{otherwise.} \end{cases}
+\]
+Then $\norm{A_{\mathrm{ce}}}^2 = L$, whereas $\norm{\Qline A_{\mathrm{ce}}}^2 = L^2 > L \ge L^{-1}\norm{A_{\mathrm{ce}}}^2$ and $\norm{\Qavg A_{\mathrm{ce}}}^2 = L^{4-2d} \le L^{2-d}\norm{A_{\mathrm{ce}}}^2$.
+At the benchmark $(d,L,N') = (3,2,2)$, $\norm{A_{\mathrm{ce}}}^2 = 2$, $\norm{\Qline A_{\mathrm{ce}}}^2 = 4 > 1 = L^{-1}\norm{A_{\mathrm{ce}}}^2$, and $\norm{\Qavg A_{\mathrm{ce}}}^2 = 1/4 \le 1$.
+\end{theorem}
+\begin{proof}
+Exactly $L$ sites satisfy $x_0 < L$ and $x_j = 0$ ($j\ge 1$), so $\norm{A_{\mathrm{ce}}}^2 = L$. On block $y=0$, $(\Qline A_{\mathrm{ce}})(0,0)_0 = L$ and all other entries vanish, giving $\norm{\Qline A_{\mathrm{ce}}}^2 = L^2$, while $(\Qavg A_{\mathrm{ce}})(0,0)_0 = L^{-(d-1)}\cdot L = L^{2-d}$, giving $\norm{\Qavg A_{\mathrm{ce}}}^2 = L^{4-2d}$. Since $L \ge 2$, $L^2 > 1 = L^{-1}\cdot L$.
+\end{proof}
+
+Theorem~\ref{thm:qline-ce} completely resolves the Version~1 discrepancy: $\Qline$ does \emph{not} contract by $L^{-1}$, whereas $\Qavg$ satisfies $\norm{\Qavg A}^2 \le L^{2-d}\norm{A}^2$. All upper bounds and Combes--Thomas results in Sections~\ref{sec:upper}--\ref{sec:ct} use $\Qavg$; notably, our lower obstructions in Sections~\ref{sec:walls12}--\ref{sec:wall3} hold simultaneously for \emph{both} $\Qavg$ and $\Qline$.
+
+\section{Wall~1 (Constant Sector) and Wall~2 (Half-Period Square Wave)}
+\label{sec:walls12}
+
+Define the two weighted block-Poincar\'e predicates:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item $\mathrm{WBP}(L, N', Q, w, C_P)$: $C_P > 0$ and $\norm{A}^2 \le C_P(\ip{A}{K_0 A} + w\norm{QA}^2)$ for all $A \in \Omega^1(\Lambda_N; F^m)$.
+  \item $\mathrm{WQP}(L, N', Q, w, C_P)$: $C_P > 0$ and $\norm{A}^2 \le C_P(\ip{A}{K_0 A} + w\norm{QA}^2)$ for all $A \in \Fluct(\Lambda_N)$.
+\end{itemize}
+Clearly $\mathrm{WBP} \implies \mathrm{WQP}$.
+
+\begin{theorem}[Wall~1: Constant-Sector Scaling Obstruction for Both $\Qavg$ and $\Qline$]
+\label{thm:wall1}
+Let $d \ge 1$, $L \ge 1$, $N' \ge 1$, $N_c \ge 2$ (so $m = N_c^2 - 1 \ge 1$), and $w > 0$.
+If $\mathrm{WBP}(L, N', Q, w, C_P)$ holds for either $Q = \Qavg$ or $Q = \Qline$, then
+\begin{equation}
+  \label{eq:wall1}
+  C_P \;\ge\; \frac{L^{d-2}}{w} \qquad\text{(equivalently } L^d \le C_P \cdot w L^2\text{)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Define $A_{\mathrm{const}}(x,k)_c := \delta_{k,0}\delta_{c,0}$.
+Then $\norm{A_{\mathrm{const}}}^2 = N^d = L^d N'^d$ and $\partial_j A_{\mathrm{const}} \equiv 0$, so by Theorem~\ref{thm:bochner}, $\ip{A_{\mathrm{const}}}{K_0 A_{\mathrm{const}}} = 0$.
+For both operators, $(\Qavg A_{\mathrm{const}})(y,k)_c = L^{-(d-1)}\cdot L^d \delta_{k,0}\delta_{c,0} = L\delta_{k,0}\delta_{c,0}$ and $(\Qline A_{\mathrm{const}})(y,k)_c = L\delta_{k,0}\delta_{c,0}$, hence
+\[
+  \norm{\Qavg A_{\mathrm{const}}}^2 = \norm{\Qline A_{\mathrm{const}}}^2 = L^2 N'^d.
+\]
+Substituting $A_{\mathrm{const}}$ into~\eqref{eq:weighted-poincare} gives $L^d N'^d \le C_P \cdot w L^2 N'^d$; dividing by $w L^2 N'^d > 0$ yields~\eqref{eq:wall1}.
+\end{proof}
+
+\begin{remark}[Balaban Weight $w = L^{d-2}$]
+At unweighted coarse norm $w = 1$, Wall~1 forces $C_P \ge L^{d-2}$ (e.g., $C_P \ge L$ in $d=3$ and $C_P \ge L^2$ in $d=4$). On the constant sector alone, this scaling wall is removed by Balaban's canonical coarse-lattice measure weight $w = L^{d-2}$, under which $L^{d-2}/w = 1$.
+\end{remark}
+
+For continuity with Version~1, we also record the exact weighted form of Wall~2:
+
+\begin{theorem}[Wall~2: Half-Period Fluctuation Square Wave]
+\label{thm:wall2}
+Let $d \ge 1$, $L = 2M \ge 2$, $N' \ge 1$, $N = 2MN'$, and $m \ge 1$. Define $A_{\mathrm{sq}} \in \Fluct(\Lambda_N)$ by
+\[
+  A_{\mathrm{sq}}(x, 0)_0 := \begin{cases} +1 & \text{if } x_0 < M N',\\ -1 & \text{if } x_0 \ge M N', \end{cases}
+\]
+and $0$ for $(k,c) \neq (0,0)$. Then $A_{\mathrm{sq}} \in \Fluct(\Lambda_N)$, $\norm{A_{\mathrm{sq}}}^2 = N^d$, $\ip{A_{\mathrm{sq}}}{K_0 A_{\mathrm{sq}}} = 8 N^{d-1}$, and
+\begin{equation}
+  \label{eq:wall2-qavg}
+  \norm{\Qavg A_{\mathrm{sq}}}^2 =
+  \begin{cases}
+    L^{2-d}\, N^d & \text{if } N' \text{ is even},\\[2pt]
+    \dfrac{N'-1}{N'}\, L^{2-d}\, N^d & \text{if } N' \text{ is odd}.
+  \end{cases}
+\end{equation}
+Hence for every $w \ge 0$, $\mathrm{WQP}(2M, N', \Qavg, w, C_P)$ forces
+\begin{equation}
+  \label{eq:wall2-lb}
+  \frac{1}{C_P} \;\le\; \frac{8}{2M N'} + w L^{2-d}.
+\end{equation}
+In particular, at $w = 1$, $d \ge 3$, and $N' \ge 1$, $C_P \ge 2M/9 = L/9$.
+\end{theorem}
+\begin{proof}
+Exactly $MN'$ values of $x_0$ carry $+1$ and $MN'$ carry $-1$, so $\sum_x A_{\mathrm{sq}}(x,0)_0 = 0$ and $\norm{A_{\mathrm{sq}}}^2 = N^d$.
+The only non-zero forward differences occur in direction $j=0$ at the two jump hyperplanes $x_0 = MN'-1$ (jump $-2$, square $4$) and $x_0 = 2MN'-1$ (jump $+2$, square $4$), each of cardinality $N^{d-1}$; Theorem~\ref{thm:bochner} yields $\ip{A_{\mathrm{sq}}}{K_0 A_{\mathrm{sq}}} = 8 N^{d-1}$.
+Each coarse block $y_0$ covers fine coordinates $x_0 \in [2My_0, 2M(y_0+1)-1]$. For even $N'=2K'$, the sign flip at $MN' = 2MK'$ aligns with a block boundary, so every block has $|(\Qavg A_{\mathrm{sq}})(y,0)_0| = L$, giving $\norm{\Qavg A_{\mathrm{sq}}}^2 = L^2 N'^d = L^{2-d} N^d$. For odd $N'=2K'+1$, the central block $y_0 = K'$ contains $M$ sites of $+1$ and $M$ sites of $-1$ (summing to $0$), while the remaining $N'-1$ blocks have $|(\Qavg A_{\mathrm{sq}})(y,0)_0| = L$, giving $\norm{\Qavg A_{\mathrm{sq}}}^2 = \frac{N'-1}{N'} L^{2-d} N^d \le L^{2-d} N^d$. Substituting into $\mathrm{WQP}$ gives~\eqref{eq:wall2-lb}; at $w=1, d\ge 3$, $\frac{8}{2MN'} + L^{2-d} \le \frac{8}{2M} + \frac{1}{2M} = \frac{9}{2M}$, so $C_P \ge 2M/9$.
+\end{proof}
+
+Notice that when one sets $w = L^{d-2}$, the right-hand side of~\eqref{eq:wall2-lb} approaches $1$, so Wall~2 alone cannot rule out an $L$-uniform bound under Balaban weighting. The kernel walls of Section~\ref{sec:wall3} eliminate that possibility completely.
+
+\section{Wall~3: Weight-Invariant Sharp Quadratic Kernel Walls and Exact Fourier Spectral Closure}
+\label{sec:wall3}
+
+Whenever a non-zero $1$-cochain $A$ lies in the \emph{joint kernel} $\Fluct(\Lambda_N) \cap \ker \Qavg \cap \ker \Qline$, the coarse penalty term $w\norm{QA}^2$ vanishes identically for \emph{every} scalar weight $w \ge 0$ (as well as under the hard constraint $QA = 0$). Consequently, $\mathrm{WQP}(L, N', Q, w, C_P)$ forces
+\begin{equation}
+  \label{eq:kernel-rayleigh}
+  C_P \;\ge\; \frac{\norm{A}^2}{\ip{A}{K_0 A}} \qquad \forall\, w \ge 0.
+\end{equation}
+
+\subsection{Wall~3A: Period-\texorpdfstring{$L$}{L} Algebraic Triangle Wave (All \texorpdfstring{$N' \ge 1$}{N' >= 1})}
+Let $L = 2M \ge 4$ ($M \ge 2$). Define the $1$D period-$L$ centered integer triangle profile $\psi_{\mathrm{tri}} : \{0,\dots,2M-1\} \to \Z$ by
+\begin{equation}
+  \label{eq:tri-profile}
+  \psi_{\mathrm{tri}}(r) :=
+  \begin{cases}
+    2r + 1 - M & \text{if } 0 \le r < M,\\
+    3M - 1 - 2r & \text{if } M \le r < 2M.
+  \end{cases}
+\end{equation}
+For $L=4$ ($M=2$), $\psi_{\mathrm{tri}} = (-1, +1, +1, -1)$; for $L=6$ ($M=3$), $\psi_{\mathrm{tri}} = (-2, 0, +2, +2, 0, -2)$.
+
+\begin{theorem}[Wall~3A: Weight-Invariant Period-$L$ Triangle-Wave Obstruction]
+\label{thm:wall3a}
+Let $d \ge 1$, $L = 2M \ge 4$, $N' \ge 1$, $m \ge 1$, and $w \ge 0$. Define $A_{\mathrm{tri}} \in \Omega^1(\Lambda_N; F^m)$ by
+\[
+  A_{\mathrm{tri}}(x,k)_c := \delta_{k,0}\delta_{c,0}\,\psi_{\mathrm{tri}}(x_0 \bmod L).
+\]
+Then:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item $A_{\mathrm{tri}} \in \Fluct(\Lambda_N) \cap \ker \Qavg \cap \ker \Qline$ (the sum over every block $y \in \Lambda_{N'}$ vanishes identically);
+  \item $\norm{A_{\mathrm{tri}}}^2 = \dfrac{M^2 - 1}{3}\,N^d$ and $\ip{A_{\mathrm{tri}}}{K_0 A_{\mathrm{tri}}} = \dfrac{4(M - 1)}{M}\,N^d$, giving the exact Rayleigh ratio
+  \[
+    \frac{\ip{A_{\mathrm{tri}}}{K_0 A_{\mathrm{tri}}}}{\norm{A_{\mathrm{tri}}}^2} \;=\; \frac{12}{M(M+1)} \;=\; \frac{48}{L(L+2)};
+  \]
+  \item For \textbf{every} $w \ge 0$ and either $Q \in \{\Qavg, \Qline\}$, $\mathrm{WQP}(L, N', Q, w, C_P)$ forces
+  \begin{equation}
+    \label{eq:wall3a}
+    C_P \;\ge\; \frac{L(L+2)}{48} \;=\; \Omega(L^2).
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Observe the reflection symmetry $\psi_{\mathrm{tri}}(2M - 1 - r) = \psi_{\mathrm{tri}}(r)$ for $0 \le r < M$, and the odd antisymmetry $\psi_{\mathrm{tri}}(M - 1 - r) = -\psi_{\mathrm{tri}}(r)$ on the first half $0 \le r < M$. Hence $\sum_{r=0}^{M-1}\psi_{\mathrm{tri}}(r) = 0$ and $\sum_{r=0}^{2M-1}\psi_{\mathrm{tri}}(r) = 0$. Since $A_{\mathrm{tri}}$ depends only on $x_0 \bmod L$, every longitudinal line sum $\sum_{r_0=0}^{L-1} \psi_{\mathrm{tri}}(r_0)$ vanishes, so $\Qline A_{\mathrm{tri}} = 0$, $\Qavg A_{\mathrm{tri}} = 0$, and $A_{\mathrm{tri}} \in \Fluct(\Lambda_N)$.
+
+For the $1$D period norm, standard Faulhaber summation gives
+\[
+  \sum_{r=0}^{2M-1} \psi_{\mathrm{tri}}(r)^2
+  = 2 \sum_{r=0}^{M-1} (2r + 1 - M)^2
+  = 2 \cdot \frac{M(M^2 - 1)}{3}
+  = \frac{2M(M^2 - 1)}{3}.
+\]
+Multiplying by the number of periods $N'/1$ along axis $0$ and $N^{d-1}$ transverse sites yields $\norm{A_{\mathrm{tri}}}^2 = \frac{M^2-1}{3} N^d > 0$ (since $M \ge 2$).
+
+For the $1$D cyclic forward differences $\psi_{\mathrm{tri}}((r+1)\bmod 2M) - \psi_{\mathrm{tri}}(r)$: on $0 \le r \le M-2$ the jump is $+2$; at $r = M-1$ it is $(M-1)-(M-1) = 0$; on $M \le r \le 2M-2$ it is $-2$; and at $r = 2M-1$ it is $(1-M)-(1-M) = 0$. Thus each period contributes $2(M-1) \cdot 2^2 = 8(M-1)$ to the squared gradient energy. By Theorem~\ref{thm:bochner}, $\ip{A_{\mathrm{tri}}}{K_0 A_{\mathrm{tri}}} = 8(M-1) N' N^{d-1} = \frac{4(M-1)}{M} N^d$. Taking the quotient cancels $M - 1 \ge 1$ and $N^d$:
+\[
+  \frac{\norm{A_{\mathrm{tri}}}^2}{\ip{A_{\mathrm{tri}}}{K_0 A_{\mathrm{tri}}}}
+  = \frac{M(M+1)}{12} = \frac{2M(2M+2)}{48} = \frac{L(L+2)}{48}.
+\]
+Applying~\eqref{eq:kernel-rayleigh} yields~\eqref{eq:wall3a}.
+\end{proof}
+
+Notice that $L(L+2)/48 \ge L/9 \iff 3(L+2) \ge 16$, which holds for every $L \ge 4$: thus Wall~3A strictly dominates Version~1's Wall~2 for all $L \ge 4$ while simultaneously holding for \emph{all} $d \ge 1$, \emph{all} $N' \ge 1$, and \emph{every} weight $w \ge 0$.
+
+\subsection{Wall~3B: Anti-Periodic Block Ramp (4\texorpdfstring{$\times$}{x} Sharper; Exact at \texorpdfstring{$L=2,3$}{L=2,3})}
+Whenever the coarse linear extent $N' = 2K'$ is even (which includes every thermodynamic sequence of even coarse lattices), one can double the wavelength to $2L$ by alternating the sign of an intra-block linear ramp across adjacent blocks while remaining strictly inside $\Fluct \cap \ker \Qavg \cap \ker \Qline$.
+Define the $1$D anti-periodic centered linear ramp $\psi_{\mathrm{ramp}} : \{0,\dots,2L-1\} \to \Z$ for any $L \ge 2$ by
+\begin{equation}
+  \label{eq:ramp-profile}
+  \psi_{\mathrm{ramp}}(u) :=
+  \begin{cases}
+    2u + 1 - L & \text{if } 0 \le u < L,\\
+    3L - 1 - 2u & \text{if } L \le u < 2L.
+  \end{cases}
+\end{equation}
+For $L=2$: $\psi_{\mathrm{ramp}} = (-1, +1, +1, -1)$; for $L=3$: $\psi_{\mathrm{ramp}} = (-2, 0, +2, +2, 0, -2)$.
+
+\begin{theorem}[Wall~3B: Weight-Invariant Anti-Periodic Block-Ramp Obstruction]
+\label{thm:wall3b}
+Let $d \ge 1$, $L \ge 2$, $N' = 2K'$ ($K' \ge 1$), $m \ge 1$, and $w \ge 0$. Define $A_{\mathrm{ramp}} \in \Omega^1(\Lambda_N; F^m)$ by
+\[
+  A_{\mathrm{ramp}}(x,k)_c := \delta_{k,0}\delta_{c,0}\,\psi_{\mathrm{ramp}}(x_0 \bmod (2L)).
+\]
+Then:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item $A_{\mathrm{ramp}} \in \Fluct(\Lambda_N) \cap \ker \Qavg \cap \ker \Qline$;
+  \item $\norm{A_{\mathrm{ramp}}}^2 = \dfrac{L^2 - 1}{3}\,N^d$ and $\ip{A_{\mathrm{ramp}}}{K_0 A_{\mathrm{ramp}}} = \dfrac{4(L - 1)}{L}\,N^d$, giving the exact Rayleigh ratio $12/(L(L+1))$;
+  \item For \textbf{every} $w \ge 0$ and either $Q \in \{\Qavg, \Qline\}$, $\mathrm{WQP}(L, 2K', Q, w, C_P)$ forces
+  \begin{equation}
+    \label{eq:wall3b}
+    C_P \;\ge\; \frac{L(L+1)}{12}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Observe that $\psi_{\mathrm{ramp}}$ is identical to $\psi_{\mathrm{tri}}$ with parameter $M$ replaced by $L$! Crucially, on each even coarse block ($y_0 = 2q$, covering $u \in \{0,\dots,L-1\}$), $\sum_{r=0}^{L-1} (2r + 1 - L) = 0$; on each odd coarse block ($y_0 = 2q+1$, covering $u \in \{L,\dots,2L-1\}$), $\sum_{r=0}^{L-1} (L - 1 - 2r) = 0$. Therefore every single block sum vanishes identically, placing $A_{\mathrm{ramp}} \in \Fluct(\Lambda_N) \cap \ker \Qavg \cap \ker \Qline$.
+Because there are $K'$ periods of length $2L$ along axis $0$ ($2L K' = L N' = N$), repeating the exact computation of Theorem~\ref{thm:wall3a} with $M \mapsto L$ gives
+\[
+  \frac{\norm{A_{\mathrm{ramp}}}^2}{\ip{A_{\mathrm{ramp}}}{K_0 A_{\mathrm{ramp}}}} \;=\; \frac{L(L+1)}{12}.
+\]
+Notice that at $L = 2$ this gives $C_P \ge 6/12 = 1/2$, and at $L = 3$ it gives $C_P \ge 12/12 = 1$, both of which are sharp (Theorem~\ref{thm:exact-closure}).
+\end{proof}
+
+\subsection{Exact Discrete Fourier Spectral Closure}
+Over $\R$, replacing the piecewise-linear profiles $\psi_{\mathrm{tri}}$ and $\psi_{\mathrm{ramp}}$ by their exact sinusoidal eigenmodes yields the exact optimal constant across all $L \ge 2$:
+
+\begin{proposition}[Exact Discrete Fourier Spectral Closure]
+\label{prop:fourier}
+Let $d \ge 1$, $L \ge 2$, $N_c \ge 2$, and $w > 0$.
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Period-$L$ cosine mode (all $N' \ge 1$):} The mode $\phi_{\mathrm{per}}(x_0) = \cos(2\pi x_0 / L)$ lies in $\Fluct(\Lambda_N) \cap \ker \Qavg \cap \ker \Qline$ with exact discrete Laplacian eigenvalue $\lambda_{\mathrm{per}}(L) = 4\sin^2(\pi/L)$, forcing
+  \[
+    C_P \;\ge\; \frac{1}{4\sin^2(\pi/L)} \;\sim\; \frac{L^2}{4\pi^2} \qquad (L \to \infty)
+  \]
+  for every $N' \ge 1$ and every $w \ge 0$.
+  \item \textbf{Anti-periodic half-shifted cosine mode (even $N' = 2K'$, exact optimum):} The mode $\phi_{\mathrm{anti}}(x_0) = \cos\bigl(\pi(x_0 + \tfrac{1}{2})/L\bigr)$ is $2L$-periodic, satisfies $\sum_{r=0}^{L-1} \phi_{\mathrm{anti}}(L y_0 + r) = 0$ on every coarse block $y_0 \in \{0,\dots,2K'-1\}$, and is an exact eigenfunction of the $1$D discrete Laplacian with eigenvalue $\lambda_{\mathrm{Neu}}(L) = 4\sin^2(\pi/(2L))$---which coincides identically with the smallest non-zero Neumann eigenvalue of the $L$-vertex path graph $P_L$. Consequently, for every even $N' = 2K'$ and $w > 0$, the exact optimal weighted block-Poincar\'e constant for $\Qavg$ is
+  \begin{equation}
+    \label{eq:exact-cp-star}
+    C_P^*(d, L, 2K'; w) \;=\; \max\!\left(\frac{L^{d-2}}{w},\;\frac{1}{4\sin^2(\pi/(2L))}\right).
+  \end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For $\phi_{\mathrm{per}}(x_0) = \mathrm{Re}(e^{2\pi i x_0/L})$, the geometric sum $\sum_{r=0}^{L-1} e^{2\pi i r/L} = 0$ vanishes on every block, and $(-\Delta_0 \phi_{\mathrm{per}})(x_0) = (2 - 2\cos(2\pi/L))\phi_{\mathrm{per}}(x_0) = 4\sin^2(\pi/L)\phi_{\mathrm{per}}(x_0)$.
+For $\phi_{\mathrm{anti}}(x_0) = \mathrm{Re}\bigl(e^{i\pi(x_0+1/2)/L}\bigr)$, periodicity mod $2L$ holds because $e^{i\pi(x_0+2L+1/2)/L} = e^{2\pi i} e^{i\pi(x_0+1/2)/L}$; on block $y_0$, the block sum is
+\[
+  \mathrm{Re}\!\left((-1)^{y_0} e^{i\pi/(2L)} \frac{1 - e^{i\pi}}{1 - e^{i\pi/L}}\right)
+  = (-1)^{y_0}\,\mathrm{Re}\!\left(\frac{2}{-2i\sin(\pi/(2L))}\right) = 0,
+\]
+so $\phi_{\mathrm{anti}} \in \Fluct \cap \ker \Qavg \cap \ker \Qline$. Its Laplacian eigenvalue is $2 - 2\cos(\pi/L) = 4\sin^2(\pi/(2L))$.
+Conversely, decomposing any $A$ on each block $B_L$ into its block average plus zero-mean fluctuation (as in Section~\ref{sec:upper}), the sharp $1$D discrete Neumann spectral gap on $P_L$ is $\lambda_1^{\mathrm{Neu}}(P_L) = 4\sin^2(\pi/(2L))$, which tensorizes to $B_L$ without $d$-factor loss and is dominated by the periodic torus energy $\mathcal{E}_{\mathrm{Dir}}(A) = \ip{A}{K_0 A}$. Thus $\norm{A}^2 \le (4\sin^2(\pi/(2L)))^{-1}\ip{A}{K_0 A} + L^{d-2}\norm{\Qavg A}^2$, establishing~\eqref{eq:exact-cp-star} together with Theorem~\ref{thm:wall1}.
+\end{proof}
+
+Table~\ref{tab:pinch} and Figure~\ref{fig:dichotomy} display the exact quantitative pinch between our purely algebraic machine-checked bounds (Wall~3A, Wall~3B, and Theorem~\ref{thm:upper-torus}) and the exact Fourier optimum~\eqref{eq:exact-cp-star}. Notably, our algebraic upper bound $\frac{L^2-(L\bmod 2)}{8} \sim 0.125\,L^2$ lies within a factor of $\pi^2/8 \approx 1.234$ of the exact transcendental asymptote $\frac{L^2}{\pi^2} \approx 0.1013\,L^2$, while Wall~3B $\frac{L(L+1)}{12} \sim 0.0833\,L^2$ lies within $\pi^2/12 \approx 0.822$---and both match the exact optimum with \emph{zero} gap at $L = 2$ and $L = 3$.
+
+\begin{table}[t]
+\centering
+\caption{Exact two-sided block-Poincar\'e pinch at Balaban weight $w = L^{d-2}$ (even $N' = 2K'$, any $d \ge 1, N_c \ge 2$). Columns 2, 3, and 5 are purely algebraic rational expressions machine-checked in Lean~4.36.0; Column 4 is the exact Fourier optimum from Proposition~\ref{prop:fourier}, verified symbolically in SymPy.}
+\label{tab:pinch}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$L$ & Wall~3A (all $N'$) & Wall~3B (even $N'$) & Exact $C_P^*$ (Fourier) & Alg.\ Upper Bound & Exact Closure? \\
+    & $\dfrac{L(L+2)}{48}$ & $\dfrac{L(L+1)}{12}$ & $\dfrac{1}{4\sin^2(\pi/(2L))}$ & $\dfrac{L^2 - (L\bmod 2)}{8}$ & (Lean~4) \\
+\midrule
+$2$ & --- & $1/2$ & $1/2 = 0.5000$ & $1/2$ & \textbf{Exact ($1/2$)} \\
+$3$ & --- & $1$ & $1 = 1.0000$ & $1$ & \textbf{Exact ($1$)} \\
+$4$ & $1/2$ & $5/3 \approx 1.667$ & $1 + \sqrt{2}/2 \approx 1.707$ & $2$ & $[5/3,\,2]$ \\
+$6$ & $1$ & $7/2 = 3.500$ & $2 + \sqrt{3} \approx 3.732$ & $9/2 = 4.500$ & $[7/2,\,9/2]$ \\
+$8$ & $5/3 \approx 1.667$ & $6$ & $(2{-}\sqrt{2{+}\sqrt{2}})^{-1} \approx 6.569$ & $8$ & $[6,\,8]$ \\
+\midrule
+Asymp. & $L^2/48$ & $L^2/12 \approx 0.083L^2$ & $L^2/\pi^2 \approx 0.101L^2$ & $L^2/8 = 0.125L^2$ & Tight $\Theta(L^2)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figures/fig1_poincare_dichotomy.pdf}
+  \caption{The Volume-Uniform Poincar\'e Dichotomy. \emph{Left:} At Balaban weight $w = L^{d-2}$, the exact optimal constant $C_P^*$ (solid curve) is sandwiched tightly between the weight-invariant algebraic kernel walls Wall~3A ($L(L+2)/48$) and Wall~3B ($L(L+1)/12$) and the constructive dimension-free block-Neumann upper bound $(L^2-(L\bmod 2))/8$, closing identically at $L = 2$ ($1/2$) and $L = 3$ ($1$) and proving an irremovable $\Theta(L^2)$ wall as $L \to \infty$. \emph{Right:} Fixing $L \in \{2,3,4,8\}$ and scaling the coarse volume $N' \to \infty$, the upper bound and coercivity constant remain completely uniform in $N'$ and $d$.}
+  \label{fig:dichotomy}
+\end{figure}
+
+\section{Constructive Block-Neumann Upper Bound, Dimension-Free Tensorization, and Exact Closure at \texorpdfstring{$L = 2, 3$}{L = 2, 3}}
+\label{sec:upper}
+
+To establish a completely self-contained, zero-transcendental upper bound valid over any linearly ordered field $F$ (and hence formalizable in zero-Mathlib Lean~4), we prove the sharp algebraic discrete Neumann Poincar\'e inequality on $P_L$ and tensorize it to $B_L = \{0,\dots,L-1\}^d$ with zero dimensional factor loss.
+
+\begin{lemma}[Sharp Algebraic $1$D Discrete Neumann Poincar\'e Inequality]
+\label{lem:1d-poincare}
+For every integer $L \ge 1$ and every function $g : \{0,\dots,L-1\} \to F$ with mean $\bar{g} = \frac{1}{L}\sum_{r=0}^{L-1} g(r)$,
+\begin{equation}
+  \label{eq:1d-poincare}
+  8 \sum_{r=0}^{L-1} \bigl(g(r) - \bar{g}\bigr)^2
+  \;\le\; \bigl(L^2 - (L \bmod 2)\bigr) \sum_{t=0}^{L-2} \bigl(g(t+1) - g(t)\bigr)^2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Start from the exact pairwise variance identity
+\[
+  L \sum_{r=0}^{L-1} (g(r) - \bar{g})^2
+  \;=\; \frac{1}{2} \sum_{r=0}^{L-1}\sum_{s=0}^{L-1} (g(s) - g(r))^2
+  \;=\; \sum_{0 \le r < s \le L-1} (g(s) - g(r))^2.
+\]
+For each pair $r < s$, telescope $g(s) - g(r) = \sum_{t=r}^{s-1} (g(t+1) - g(t))$ and apply Cauchy--Schwarz over the $s - r$ summands:
+\[
+  (g(s) - g(r))^2 \;\le\; (s - r) \sum_{t=r}^{s-1} \bigl(g(t+1) - g(t)\bigr)^2.
+\]
+Summing over $0 \le r < s \le L-1$ and interchanging the order of summation yields
+\[
+  L \sum_{r=0}^{L-1} (g(r) - \bar{g})^2
+  \;\le\; \sum_{t=0}^{L-2} W_L(t)\, \bigl(g(t+1) - g(t)\bigr)^2,
+  \qquad W_L(t) := \sum_{r=0}^{t} \sum_{s=t+1}^{L-1} (s - r).
+\]
+We evaluate the exact edge weight $W_L(t)$ in closed form using $\sum_{r=0}^t 1 = t+1$, $\sum_{s=t+1}^{L-1} 1 = L-1-t$, $2\sum_{r=0}^t r = (t+1)t$, and $2\sum_{s=t+1}^{L-1} s = L(L-1) - (t+1)t$:
+\begin{align*}
+  2 W_L(t)
+  &= (t+1)\bigl(L(L-1) - (t+1)t\bigr) - (t+1)t(L - 1 - t) \\
+  &= (t+1)\Bigl(L(L-1) - t(t+1 + L - 1 - t)\Bigr)
+   = L(t+1)(L - 1 - t).
+\end{align*}
+Since $(t+1) + (L - 1 - t) = L$, writing $a = t+1$ and $b = L - 1 - t$ gives the elementary integer identity $L^2 = (a+b)^2 = 4ab + (a-b)^2$. When $L$ is even, $(a-b)^2 \ge 0$; when $L$ is odd, $a$ and $b$ have opposite parity so $|a-b| \ge 1$ and $(a-b)^2 \ge 1 = L \bmod 2$. In both cases,
+\[
+  4(t+1)(L - 1 - t) \;\le\; L^2 - (L \bmod 2).
+\]
+Therefore $8 W_L(t) = 4L(t+1)(L-1-t) \le L\bigl(L^2 - (L\bmod 2)\bigr)$. Multiplying the weighted inequality by $8$ and canceling $L > 0$ yields~\eqref{eq:1d-poincare}.
+\end{proof}
+
+\begin{theorem}[Dimension-Independent $d$-Cube Tensorization]
+\label{thm:cube-tensor}
+For every $d \ge 0$, $L \ge 1$, and $f : B_L \to F$ with cube mean $\bar{f} = L^{-d}\sum_{r \in B_L} f(r)$, let
+\[
+  \mathcal{E}_{\mathrm{cube}}(f) := \sum_{j=0}^{d-1} \sum_{\substack{r \in B_L \\ r_j + 1 < L}} \bigl(f(r + e_j) - f(r)\bigr)^2.
+\]
+Then, with \textbf{zero} dimensional factor loss,
+\begin{equation}
+  \label{eq:cube-tensor}
+  8 \sum_{r \in B_L} (f(r) - \bar{f})^2
+  \;\le\; \bigl(L^2 - (L \bmod 2)\bigr)\, \mathcal{E}_{\mathrm{cube}}(f).
+\end{equation}
+\end{theorem}
+\begin{proof}
+We proceed by induction on $d$. For $d = 0$, $B_L$ is a singleton and both sides vanish. For $d+1$, write $r = (i, y) \in \{0,\dots,L-1\} \times \{0,\dots,L-1\}^d$, define the $d$-dimensional slice means $\mu(i) := L^{-d}\sum_{y} f(i,y)$, and note $\bar{f} = L^{-1}\sum_{i=0}^{L-1} \mu(i)$.
+By the orthogonal variance decomposition on each slice $i$,
+\[
+  \sum_{i=0}^{L-1}\sum_{y} \bigl(f(i,y) - \bar{f}\bigr)^2
+  = \sum_{i=0}^{L-1}\sum_{y} \bigl(f(i,y) - \mu(i)\bigr)^2 + L^d \sum_{i=0}^{L-1} \bigl(\mu(i) - \bar{f}\bigr)^2.
+\]
+Applying the inductive hypothesis to each $d$-dimensional slice bounds $8$ times the first sum by $(L^2 - (L\bmod 2))$ times the gradient energy along directions $j \in \{1,\dots,d\}$.
+For the second sum, Lemma~\ref{lem:1d-poincare} applied to $\mu$ followed by Cauchy--Schwarz over the $L^d$ slice sites $y$ on each axial difference $\mu(t+1) - \mu(t) = L^{-d}\sum_y (f(t+1,y) - f(t,y))$ gives
+\begin{align*}
+  8 L^d \sum_{i=0}^{L-1} (\mu(i) - \bar{f})^2
+  &\le (L^2 - (L\bmod 2))\, L^d \sum_{t=0}^{L-2} (\mu(t+1) - \mu(t))^2 \\
+  &\le (L^2 - (L\bmod 2)) \sum_{y} \sum_{t=0}^{L-2} (f(t+1,y) - f(t,y))^2.
+\end{align*}
+Adding the two parts recovers $\mathcal{E}_{\mathrm{cube}}(f)$ with the identical coefficient $L^2 - (L \bmod 2)$.
+\end{proof}
+
+\begin{theorem}[Constructive $N'$-Uniform Block-Poincar\'e Upper Bound and Exact Closure at $L=2,3$]
+\label{thm:upper-torus}
+For every $d \ge 1$, $L \ge 1$, $N' \ge 1$, $m \ge 0$, and every $A \in \Omega^1(\Lambda_N; F^m)$:
+\begin{equation}
+  \label{eq:upper-torus}
+  \norm{A}^2 \;\le\; \frac{L^2 - (L \bmod 2)}{8}\,\ip{A}{K_0 A} + L^{d-2}\,\norm{\Qavg A}^2.
+\end{equation}
+Consequently, for any weight $w > 0$, $\mathrm{WBP}(L, N', \Qavg, w, C_{\mathrm{upper}})$ holds uniformly for \textbf{every} $N' \ge 1$ with
+\begin{equation}
+  \label{eq:c-upper}
+  C_{\mathrm{upper}}(d, L, w) := \max\!\left(\frac{L^2 - (L \bmod 2)}{8},\; \frac{L^{d-2}}{w}\right).
+\end{equation}
+In particular, at Balaban weight $w = L^{d-2}$, $C_{\mathrm{upper}} = \max\bigl(1, (L^2 - (L \bmod 2))/8\bigr)$ is independent of both $N'$ and $d$.
+\end{theorem}
+\begin{proof}
+Fix a component $u(x) := A(x,k)_c$ and partition $\Lambda_N$ into blocks $y \in \Lambda_{N'}$. On each block $y$, let $\bar{u}_y := L^{-d}\sum_{r \in B_L} u(Ly+r) = L^{-1}(\Qavg A)(y,k)_c$. Orthogonal decomposition inside each block gives
+\[
+  \sum_{r \in B_L} u(Ly+r)^2 = \sum_{r \in B_L} \bigl(u(Ly+r) - \bar{u}_y\bigr)^2 + L^d \bar{u}_y^2
+  = \sum_{r \in B_L} \bigl(u(Ly+r) - \bar{u}_y\bigr)^2 + L^{d-2} (\Qavg A)(y,k)_c^2.
+\]
+By Theorem~\ref{thm:cube-tensor}, the intra-block fluctuation term is bounded by $\frac{L^2-(L\bmod 2)}{8}\mathcal{E}_{\mathrm{cube}}(u(Ly+\cdot))$. Every intra-block edge $(Ly+r, Ly+r+e_j)$ with $r_j + 1 < L$ is a distinct forward torus edge $(x, \tau_j x)$ in $\Lambda_N$, so summing $\mathcal{E}_{\mathrm{cube}}(u(Ly+\cdot))$ over $y \in \Lambda_{N'}$ is bounded above by the periodic torus gradient energy $\sum_{x,j} (\partial_j u(x))^2$. Summing over $k$ and $c$ and applying the Discrete Bochner--Weitzenb\"ock Identity (Theorem~\ref{thm:bochner}) yields~\eqref{eq:upper-torus} and~\eqref{eq:c-upper}.
+\end{proof}
+
+\begin{corollary}[Exact Machine-Checked Closure at $L = 2$ and $L = 3$]
+\label{thm:exact-closure}
+For every $d \ge 1$, even $N' = 2K'$ ($K' \ge 1$), and $N_c \ge 2$:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+  \item At $L = 2$ and any $w \ge 2^{d-1}$ (so $2^{d-2}/w \le 1/2$), the optimal weighted block-Poincar\'e constant for $\Qavg$ is \textbf{exactly} $C_P^* = 1/2$ (Theorem~\ref{thm:wall3b} lower bound $2\cdot 3/12 = 1/2$ equals Theorem~\ref{thm:upper-torus} upper bound $(4-0)/8 = 1/2$).
+  \item At $L = 3$ and any $w \ge 3^{d-2}$ (Balaban weight), the optimal constant for $\Qavg$ is \textbf{exactly} $C_P^* = 1$ (Theorem~\ref{thm:wall3b} lower bound $3\cdot 4/12 = 1$ equals Theorem~\ref{thm:upper-torus} upper bound $(9-1)/8 = 1$).
+\end{itemize}
+\end{corollary}
+
+\section{Self-Contained Combes--Thomas Exponential Decay Engine and Thermodynamic \texorpdfstring{$N'$}{N'}-Uniform Bounds}
+\label{sec:ct}
+
+To close the remaining Version~1 omission, we explicitly construct the physical-shell gauge-fixed covariance operator, compute its exact range and off-diagonal Schur row-sum bound, and prove an ordered-field Combes--Thomas exponential decay theorem with zero transcendental dependencies.
+
+\subsection{Explicit Gauge-Fixed Covariance Operator \texorpdfstring{$K_{L,w,a}$}{K\_\{L,w,a\}}}
+Fix $d \ge 1, L \ge 1, N' \ge 1$, mass/gauge-fixing parameter $a > 0$, and weight $w > 0$. On the finite bond index set $E = \Lambda_N \times \{0,\dots,d-1\}$ (with $\su(N_c)$ color fiber $F^m$), define the self-adjoint positive-definite operator
+\begin{equation}
+  \label{eq:K-def}
+  K_{L,w,a} \;:=\; K_0 + a w\,\Qavg^\dagger \Qavg.
+\end{equation}
+By Theorem~\ref{thm:bochner}, $K_0$ acts diagonally in direction $k$ and color $c$ as the scalar periodic torus Laplacian $-\Delta_{\Lambda_N}$:
+\[
+  (K_0)_{(x,k),(x',k')} \;=\; \delta_{k,k'}\Bigl(2d\,\delta_{x,x'} - \sum_{j=0}^{d-1}\bigl(\delta_{x',\tau_j x} + \delta_{x',\tau_j^{-1} x}\bigr)\Bigr).
+\]
+Likewise, since $(\Qavg A)(y,k) = L^{-(d-1)}\sum_{r\in B_L} A(Ly+r,k)$, its adjoint $\Qavg^\dagger$ replicates each block average across all $L^d$ sites of that block with factor $L^{-(d-1)}$. Therefore, writing $\mathrm{blk}(x) = y \in \Lambda_{N'}$ for the unique coarse block containing $x$,
+\begin{equation}
+  \label{eq:QdagQ}
+  \bigl(\Qavg^\dagger \Qavg\bigr)_{(x,k),(x',k')}
+  \;=\; \delta_{k,k'}\, L^{2-2d}\,\mathbf{1}_{\{\mathrm{blk}(x) = \mathrm{blk}(x')\}}.
+\end{equation}
+
+Equip $E$ with the periodic $\ell^\infty$ torus bond metric
+\[
+  \mathrm{dist}_{\infty}\bigl((x,k),(x',k')\bigr) \;:=\; \max_{0 \le j < d} \min\bigl(|x_j - x'_j|,\; N - |x_j - x'_j|\bigr).
+\]
+\begin{proposition}[Exact Range and Off-Diagonal Row-Sum Bound of $K_{L,w,a}$]
+\label{prop:K-params}
+For every $d, L, N' \ge 1$ and $a, w > 0$, the symmetric matrix $K = K_{L,w,a}$ obeys:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Finite $\ell^\infty$-range:} $K_{q,p} = 0$ whenever $\mathrm{dist}_\infty(q,p) > R := \max(1, L-1)$.
+  \item \textbf{Off-diagonal absolute row-sum bound:} For every bond $q \in E$,
+  \begin{equation}
+    \label{eq:Boff}
+    \sum_{p \neq q} |K_{q,p}| \;\le\; 2d + a w L^{2-2d}(L^d - 1) \;<\; 2d + a w L^{2-d} =: B_{\mathrm{off}}.
+  \end{equation}
+  At Balaban's canonical weight $w = L^{d-2}$, $B_{\mathrm{off}} = 2d + a$ is completely independent of both $N'$ and $L$!
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Nearest-neighbor torus edges have $\mathrm{dist}_\infty = 1$, and any two sites in the same $L$-cube $B_L$ satisfy $|r_j - r'_j| \le L - 1$, giving range $R = \max(1, L-1)$. For the off-diagonal sum at fixed $q = (x,k)$, $K_0$ contributes at most $2d$ (exact value $2d$ for $N \ge 3$, smaller for $N \le 2$), while $aw\,\Qavg^\dagger\Qavg$ contributes $aw L^{2-2d}$ on each of the $L^d - 1$ other sites $x' \neq x$ in the same block $\mathrm{blk}(x)$, totaling $aw L^{2-2d}(L^d - 1) < aw L^{2-d}$. At $w = L^{d-2}$, $aw L^{2-d} = a$.
+\end{proof}
+
+\subsection{Ordered-Field Combes--Thomas Exponential Kernel Decay Theorem}
+To avoid exponentials and logarithms in our standalone Lean~4 formalization, we construct the exponential tilt base $\lambda > 1$ as an exact rational function of $(R, B_{\mathrm{off}}, c)$ via Bernoulli's inequality:
+
+\begin{lemma}[Rational Bernoulli Tilt Base]
+\label{lem:bernoulli-tilt}
+Let $R \ge 1$ be an integer and let $\beta > 0$ in an ordered field $F$. Set
+\begin{equation}
+  \label{eq:tilt-def}
+  \delta \;:=\; \frac{\beta}{R(1 + \beta)}, \qquad \lambda \;:=\; \frac{1}{1 - \delta} \;=\; 1 + \frac{\beta}{R(1+\beta) - \beta}.
+\end{equation}
+Then $0 < \delta < 1$, $\lambda > 1$, and $\lambda^R - 1 \le \beta$.
+\end{lemma}
+\begin{proof}
+Since $R \ge 1$ and $\beta > 0$, $0 < \delta \le \frac{\beta}{1+\beta} < 1$, hence $1 - \delta > 0$ and $\lambda = (1-\delta)^{-1} > 1$. By Bernoulli's inequality $(1 - \delta)^R \ge 1 - R\delta$ (proved by induction on $R$ since $1 - \delta > 0$), we obtain
+\[
+  (1 - \delta)^R \;\ge\; 1 - \frac{\beta}{1+\beta} \;=\; \frac{1}{1+\beta} \;>\; 0.
+\]
+Inverting both sides gives $\lambda^R = (1-\delta)^{-R} \le 1 + \beta$, i.e., $\lambda^R - 1 \le \beta$.
+\end{proof}
+
+\begin{theorem}[Self-Contained Ordered-Field Combes--Thomas Kernel Decay]
+\label{thm:ct-abstract}
+Let $(E, \mathrm{dist})$ be a finite space with integer-valued metric satisfying $\mathrm{dist}(p,p)=0$ and the triangle inequality $\mathrm{dist}(q,p_0) \le \mathrm{dist}(p,p_0) + \mathrm{dist}(q,p)$ (and symmetrically $\mathrm{dist}(p,p_0) \le \mathrm{dist}(q,p_0) + \mathrm{dist}(q,p)$).
+Let $K, M : E \times E \to F$ satisfy:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item $M_{q,p} = M_{p,q} \ge 0$, $|K_{q,p}| \le M_{q,p}$, $M_{q,p} = 0$ for $\mathrm{dist}(q,p) > R$, and $\sum_{p \neq q} M_{q,p} \le B_{\mathrm{off}}$;
+  \item Coercivity: $c \sum_q \norm{w_q}^2 \le \sum_{q,p} K_{q,p} \ip{w_q}{w_p}$ for all $w : E \to F^m$ ($c > 0$);
+  \item Tilt budget: $\lambda > 1$ satisfies $B_{\mathrm{off}}(\lambda^R - 1) \le c/2$.
+\end{enumerate}
+Then for any root $p_0 \in E$, source vector $v \in F^m$, and solution $u : E \to F^m$ of $(Ku)_q = \delta_{q,p_0} v$, we have for every $q \in E$:
+\begin{equation}
+  \label{eq:ct-decay}
+  \lambda^{2\,\mathrm{dist}(q,p_0)}\,\norm{u_q}^2 \;\le\; \left(\frac{2}{c}\right)^2 \norm{v}^2,
+  \qquad\text{i.e.,}\qquad
+  \norm{u_q} \;\le\; \frac{2}{c}\,\lambda^{-\mathrm{dist}(q,p_0)}\,\norm{v}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Define the positive exponential weight $\varphi(q) := \lambda^{\mathrm{dist}(q,p_0)}$ and tilted field $w_q := \varphi(q)\, u_q$.
+Let $(K_\lambda)_{q,p} := \frac{\varphi(q)}{\varphi(p)} K_{q,p}$.
+Whenever $M_{q,p} > 0$, we have $\mathrm{dist}(q,p) \le R$, so by the triangle inequality $|\mathrm{dist}(q,p_0) - \mathrm{dist}(p,p_0)| \le \mathrm{dist}(q,p) \le R$.
+For $\lambda \ge 1$ and $r = \mathrm{dist}(q,p) \le R$, $\lambda^{-r} \le \varphi(q)/\varphi(p) \le \lambda^r$, and since $(\lambda^r - 1)^2 \ge 0$ implies $1 - \lambda^{-r} \le \lambda^r - 1$, we obtain
+\[
+  \left|\frac{\varphi(q)}{\varphi(p)} - 1\right| \;\le\; \lambda^r - 1 \;\le\; \lambda^R - 1.
+\]
+Using $|K_{q,p}| \le M_{q,p}$, the AM--GM inequality $|\ip{w_q}{w_p}| \le \frac{1}{2}(\norm{w_q}^2 + \norm{w_p}^2)$, the symmetry $M_{q,p} = M_{p,q}$, and the row-sum bound $\sum_{p\neq q} M_{q,p} \le B_{\mathrm{off}}$ yields the Schur bound
+\begin{align*}
+  \bigl|\ip{w}{(K_\lambda - K)w}\bigr|
+  &\le (\lambda^R - 1) \sum_{q} \sum_{p \neq q} M_{q,p} \cdot \frac{\norm{w_q}^2 + \norm{w_p}^2}{2} \\
+  &= (\lambda^R - 1) \sum_{q} \Bigl(\sum_{p \neq q} M_{q,p}\Bigr) \norm{w_q}^2
+   \le B_{\mathrm{off}}(\lambda^R - 1)\norm{w}^2 \;\le\; \frac{c}{2}\norm{w}^2.
+\end{align*}
+Combining this with coercivity $\ip{w}{Kw} \ge c\norm{w}^2$ gives $\frac{c}{2}\norm{w}^2 \le \ip{w}{K_\lambda w}$.
+On the other hand, since $w_p = \varphi(p) u_p$ and $(Ku)_q = \delta_{q,p_0} v$ with $\varphi(p_0) = \lambda^0 = 1$,
+\[
+  \ip{w}{K_\lambda w}
+  = \sum_{q} \varphi(q)\,\ip{w_q}{\sum_p K_{q,p} u_p}
+  = \varphi(p_0)\,\ip{w_{p_0}}{v} = \ip{w_{p_0}}{v}.
+\]
+By Cauchy--Schwarz, $\frac{c}{2}\norm{w}^2 \le \ip{w_{p_0}}{v} \le \norm{w_{p_0}}\norm{v} \le \norm{w}\norm{v}$, whence $\norm{w}^2 \le (2/c)^2 \norm{v}^2$.
+Finally, $\lambda^{2\mathrm{dist}(q,p_0)}\norm{u_q}^2 = \norm{w_q}^2 \le \norm{w}^2 \le (2/c)^2\norm{v}^2$.
+\end{proof}
+
+Combining Theorem~\ref{thm:upper-torus}, Proposition~\ref{prop:K-params}, Lemma~\ref{lem:bernoulli-tilt}, and Theorem~\ref{thm:ct-abstract} produces our positive thermodynamic theorem:
+
+\begin{theorem}[Thermodynamic $N'$-Uniform Physical-Shell Combes--Thomas Decay]
+\label{thm:ct-physical}
+Fix block scale $L \ge 1$, dimension $d \ge 1$, mass $a > 0$, and Balaban's canonical weight $w = L^{d-2}$. Set
+\[
+  C_{\mathrm{up}} := \max\!\left(1,\; \frac{L^2 - (L\bmod 2)}{8}\right),
+  \quad c := \frac{\min(1,a)}{C_{\mathrm{up}}},
+  \quad B_{\mathrm{off}} := 2d + a,
+  \quad R := \max(1, L-1),
+\]
+and define $\beta := \frac{c}{2 B_{\mathrm{off}}}$, $\delta := \frac{\beta}{R(1+\beta)}$, and $\lambda := (1-\delta)^{-1} > 1$.
+Then \textbf{uniformly for every coarse lattice extent $N' \ge 1$} and every $N_c \ge 2$:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item $K_{L, L^{d-2}, a}$ is uniformly coercive: $c\norm{A}^2 \le \ip{A}{K_{L, L^{d-2}, a} A}$ for all $A \in \Omega^1(\Lambda_{LN'}; \su(N_c))$;
+  \item The tilt budget $B_{\mathrm{off}}(\lambda^R - 1) \le c/2$ holds with exact rational $\lambda > 1$ independent of $N'$;
+  \item For every root bond $p_0$, source $v \in \su(N_c)$, and bond $q \in E$,
+  \[
+    \norm{(K_{L, L^{d-2}, a}^{-1})_{q, p_0} v} \;\le\; \frac{2}{c}\,\lambda^{-\mathrm{dist}_\infty(q, p_0)}\,\norm{v}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+Table~\ref{tab:ct} lists exact rational certificates generated by our zero-float Python suite and Figure~\ref{fig:ct} visualizes the $N'$-uniform exponential envelope alongside a direct exact rational matrix-inversion check via SymPy \texttt{LUsolve} on $d=1, L=2, N=8$ (Table~\ref{tab:direct-inv}).
+
+\begin{table}[t]
+\centering
+\caption{Exact rational $N'$-uniform Combes--Thomas certificates for $K_{L,L^{d-2},a}$ at $a = 1$ (valid simultaneously for ALL $N' \ge 1$). Every rational tilt base $\lambda$ and tilt budget $B_{\mathrm{off}}(\lambda^R - 1) \le c/2$ is verified in exact arithmetic over $\Q$ (zero floats).}
+\label{tab:ct}
+\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$(d, L)$ & $R$ & $C_{\mathrm{up}}$ & $c$ & $B_{\mathrm{off}}$ & Exact Rational $\lambda$ & Budget $B_{\mathrm{off}}(\lambda^R-1) \le c/2$ \\
+\midrule
+$(3,2)$ & $1$ & $1$ & $1$   & $7$ & $15/14 \approx 1.07143$     & $1/2 \le 1/2$ (exact) \\
+$(3,3)$ & $2$ & $1$ & $1$   & $7$ & $30/29 \approx 1.03448$     & $413/841 \approx 0.4911 \le 1/2$ \\
+$(3,4)$ & $3$ & $2$ & $1/2$ & $7$ & $87/86 \approx 1.01163$     & $157129/636056 \approx 0.2470 \le 1/4$ \\
+$(3,8)$ & $7$ & $8$ & $1/8$ & $7$ & $791/790 \approx 1.00127$   & $0.06226 \le 1/16$ \\
+\midrule
+$(4,2)$ & $1$ & $1$ & $1$   & $9$ & $19/18 \approx 1.05556$     & $1/2 \le 1/2$ (exact) \\
+$(4,3)$ & $2$ & $1$ & $1$   & $9$ & $38/37 \approx 1.02703$     & $675/1369 \approx 0.4931 \le 1/2$ \\
+$(4,4)$ & $3$ & $2$ & $1/2$ & $9$ & $111/110 \approx 1.00909$   & $329679/1331000 \approx 0.2477 \le 1/4$ \\
+$(4,8)$ & $7$ & $8$ & $1/8$ & $9$ & $1015/1014 \approx 1.00099$ & $0.06231 \le 1/16$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Direct exact rational matrix inversion (\texttt{SymPy.Matrix.LUsolve}) of $K_{2, 2^{-1}, 1} u = \delta_0$ on $d=1, L=2, N=8$ ($R=1, B_{\mathrm{off}}=3, c=1, \lambda=7/6$, amplitude $2/c = 2$). Every entry satisfies $\lambda^{2\,\mathrm{dist}(q,0)} u_q^2 \le 4$ with large margin.}
+\label{tab:direct-inv}
+\small
+\begin{tabular}{@{}ccccccccc@{}}
+\toprule
+Site $q$ & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ \\
+\midrule
+$\mathrm{dist}_\infty(q,0)$ & $0$ & $1$ & $2$ & $3$ & $4$ & $3$ & $2$ & $1$ \\
+Exact $u_q \in \Q$ & $49/96$ & $59/480$ & $5/96$ & $7/480$ & $1/96$ & $11/480$ & $5/96$ & $103/480$ \\
+$\lambda^{\mathrm{dist}} u_q \le 2$ & $0.510$ & $0.143$ & $0.071$ & $0.023$ & $0.019$ & $0.036$ & $0.071$ & $0.250$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.96\linewidth]{figures/fig2_combes_thomas_decay.pdf}
+  \caption{$N'$-Uniform Combes--Thomas Exponential Decay. \emph{Left:} Certified rational decay envelopes $(2/c)\lambda^{-\mathrm{dist}}$ for $K_{L,L^{d-2},1}^{-1}$ in $d=3$ and $d=4$ at $L = 2, 3, 4$, valid uniformly for every coarse volume $N' \ge 1$. \emph{Right:} Exact rational Green-function column $u_q = (K_{2,2^{-1},1}^{-1})_{q,0}$ on $d=1, L=2, N=8$ computed via SymPy \texttt{LUsolve} strictly beneath the certified Combes--Thomas envelope.}
+  \label{fig:ct}
+\end{figure}
+
+\section{Formalization Boundary, Standalone Lean~4.36.0 Verification, and Zero-Float Audit}
+\label{sec:formal}
+
+Unlike Version~1, which relied on an external Mathlib repository, Version~2 ships with a completely standalone, zero-Mathlib Lean~4.36.0 codebase (\texttt{lean/PoincareWallsCore.lean}, \texttt{lean/PoincareWalls.lean}, and \texttt{lean/AuditAxioms.lean}) importing only Lean's standard library \texttt{Init.Grind}.
+Both modules compile under \texttt{-DwarningAsError=true} with \textbf{0 errors}, \textbf{0 warnings}, \textbf{0 \texttt{sorry}}, and \textbf{0 \texttt{native\_decide}}.
+Running \texttt{lean -DwarningAsError=true AuditAxioms.lean} audits all \textbf{40} main theorems and confirms that every axiom lies strictly within Lean's standard core set \texttt{[propext, Classical.choice, Quot.sound]} (with zero \texttt{sorryAx}, zero \texttt{Lean.ofReduceBool}, and zero \texttt{Lean.trustCompiler}).
+
+Independently, \texttt{src/exact\_verify.py} implements 5 exact-rational Python/SymPy suites (using only \texttt{fractions.Fraction} and \texttt{sympy.Rational}), audited by \texttt{src/ast\_\allowbreak zero\_\allowbreak float\_\allowbreak audit.py} (confirming 0 floating-point literals, calls, or \texttt{.evalf()}) and verified under \texttt{pytest -W error -v} (6/6 passing tests). Table~\ref{tab:boundary} records the exact formalization boundary between machine-checked Lean~4 theorems, exact-rational Python/SymPy suites, and analytic Fourier proofs.
+
+\begin{table}[t]
+\centering
+\caption{Exact formalization boundary for \texttt{ARR-2026-3Q0VH7PMNV8C9VQE} Version~2.}
+\label{tab:boundary}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\RaggedRight\arraybackslash}p{4.0cm}>{\RaggedRight\arraybackslash}p{6.1cm}>{\RaggedRight\arraybackslash}p{4.6cm}@{}}
+\toprule
+Mathematical Result & Machine-Checked Lean~4.36.0 Theorem(s) & Exact Python/SymPy \& Analytic Status \\
+\midrule
+Concrete $\su(N_c)$ basis, $\dim = N_c^2-1$, trace IP, unitary isometry, non-vacuity & \texttt{su\_\allowbreak basis\_\allowbreak count}, \texttt{su\_\allowbreak dim\_\allowbreak pos\_\allowbreak iff}, \texttt{su\_\allowbreak gellmann\_\allowbreak generators\_\allowbreak valid}, \texttt{su\_\allowbreak adjoint\_\allowbreak preserves\_\allowbreak trInner} & Suite~1 exact verification for $\su(2), \su(3), \su(4)$ + Cayley unitaries \\
+\addlinespace[3pt]
+Discrete Bochner--Weitzenb\"ock ($\ip{A}{K_0 A} = \mathcal{E}_{\mathrm{Dir}}(A)$) & \texttt{discrete\_\allowbreak bochner\_\allowbreak weitzenbock} (all $d, N, m$, arbitrary ordered field $F$) & Suite~2 generic $d=3, N=4$ cochain exact identity check \\
+\addlinespace[3pt]
+$\Qavg$ vs.\ $\Qline$ sharp norms + $\Qline$ counterexample & \texttt{qAvg\_\allowbreak contraction\_\allowbreak sharp}, \texttt{qLine\_\allowbreak upper\_\allowbreak bound}, \texttt{qLine\_\allowbreak counterexample\_\allowbreak to\_\allowbreak contraction} & Suite~2 exact check at $(3,2,2)$: $\norm{A}^2=2, \norm{\Qline A}^2=4, \norm{\Qavg A}^2=1/4$ \\
+\addlinespace[3pt]
+Wall~1 ($C_P \ge L^{d-2}/w$) \& Wall~2 ($C_P \ge L/9$ at $w=1, d\ge 3$) & \texttt{wall1\_\allowbreak constant\_\allowbreak sector\_\allowbreak lower\_\allowbreak bound}, \texttt{wall1\_\allowbreak constant\_\allowbreak sector\_\allowbreak lower\_\allowbreak bound\_\allowbreak qLine}, \texttt{wall2\_\allowbreak fluctuation\_\allowbreak squareMode\_\allowbreak bound} & Suite~3 exact rational verification across $d=3,4$, $L=2,4$, $N'=1,2$ \\
+\addlinespace[3pt]
+Wall~3A ($L(L+2)/48$) \& Wall~3B ($L(L+1)/12$) in $\ker\Qavg \cap \ker\Qline$ & \texttt{wall3\_\allowbreak triWave\_\allowbreak weight\_\allowbreak invariant\_\allowbreak lower\_\allowbreak bound}, \texttt{wall3\_\allowbreak rampWave\_\allowbreak weight\_\allowbreak invariant\_\allowbreak lower\_\allowbreak bound}, \texttt{wall3\_\allowbreak weight\_\allowbreak invariant\_\allowbreak gate\_\allowbreak false} & Suite~3 exact rational verification for $L=2,3,4,6$, $d=2,3$, all $w \ge 0$ \\
+\addlinespace[3pt]
+Exact Fourier spectral closure $(4\sin^2(\pi/(2L)))^{-1}$ & \emph{Analytic / SymPy boundary} (trigonometric functions outside ordered-field Lean core) & Proposition~\ref{prop:fourier} + Suite~4 exact symbolic SymPy verification \\
+\addlinespace[3pt]
+Constructive block-Neumann upper bound \& exact $L=2,3$ closure & \texttt{poincare\_\allowbreak 1d\_\allowbreak path\_\allowbreak exact}, \texttt{poincare\_\allowbreak d\_\allowbreak cube\_\allowbreak tensor}, \texttt{constructive\_\allowbreak block\_\allowbreak poincare\_\allowbreak upper\_\allowbreak bound}, \texttt{exact\_\allowbreak poincare\_\allowbreak closure\_\allowbreak L2\_\allowbreak L3} & Suites~3--4 exact rational match ($C_P^* = 1/2$ at $L=2$, $C_P^* = 1$ at $L=3$) \\
+\addlinespace[3pt]
+Ordered-field Combes--Thomas engine \& $N'$-uniform decay & \texttt{bernoulli\_\allowbreak sub\_\allowbreak le\_\allowbreak pow}, \texttt{rational\_\allowbreak tilt\_\allowbreak base\_\allowbreak spec}, \texttt{abstract\_\allowbreak combes\_\allowbreak thomas\_\allowbreak kernel\_\allowbreak decay}, \texttt{physical\_\allowbreak shell\_\allowbreak combes\_\allowbreak thomas\_\allowbreak Nprime\_\allowbreak uniform} & Suite~5 exact rational certificates (Table~\ref{tab:ct}) + direct \texttt{LUsolve} check (Table~\ref{tab:direct-inv}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reproducibility Commands}
+Every artifact in this paper is reproduced from the accompanying MIT-licensed repository (\url{https://github.com/lluiseriksson/poincare-walls-lattice-ym-v2}) via:
+{\small
+\begin{verbatim}
+cd lean
+lean -DwarningAsError=true -o PoincareWallsCore.olean PoincareWallsCore.lean
+LEAN_PATH=. lean -DwarningAsError=true -o PoincareWalls.olean PoincareWalls.lean
+LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean
+cd ..
+python3 src/ast_zero_float_audit.py
+python3 src/exact_verify.py
+pytest -W error -v
+\end{verbatim}
+}
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+We have completely resolved the flat and fluctuation-sector block-Poincar\'e problem on $\Omega^1(\Lambda_N; \su(N_c))$.
+First, reconciling the Version~1 normalization discrepancy, we proved that transverse averaging in $\Qavg$ is strictly necessary for the sharp contraction $\norm{\Qavg A}^2 \le L^{2-d}\norm{A}^2$, whereas the single-line sum $\Qline$ amplifies axial segments up to $L\norm{A}^2$.
+Second, we established a complete two-sided dichotomy separating the two asymptotic limits:
+as the block scale $L \to \infty$, weight-invariant kernel modes in $\Fluct \cap \ker \Qavg \cap \ker \Qline$ enforce an irremovable $\Theta(L^2)$ wall ($C_P \ge L(L+2)/48$ for all $N' \ge 1$, $C_P \ge L(L+1)/12$ and exact $C_P^* = (4\sin^2(\pi/(2L)))^{-1}$ for even $N'$) regardless of the coarse weight $w \ge 0$;
+conversely, at any fixed block scale $L$ with Balaban's canonical weight $w = L^{d-2}$, our constructive block-Neumann upper bound yields a dimension- and volume-independent coercivity constant $C_{\mathrm{upper}} = \max(1, (L^2-(L\bmod 2))/8)$ (exact at $L=2$ and $L=3$) that drives a fully machine-checked, $N'$-uniform rational Combes--Thomas exponential decay bound for $K_{L, L^{d-2}, a}^{-1}$.
+All algebraic and analytic mechanisms are self-contained, verified in standalone zero-Mathlib Lean~4.36.0 (40 audited theorems), and cross-checked with AST-audited zero-float exact rational arithmetic.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

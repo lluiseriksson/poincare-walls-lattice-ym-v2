@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this paper or formalization, please cite it as below."
+title: "The Volume-Uniform Poincare Walls: Exact Block-Map Reconciliation, Weight-Invariant Quadratic Obstructions, Constructive Block-Neumann Closure, and Thermodynamic Combes-Thomas Decay in Lattice Yang-Mills"
+authors:
+  - family-names: "Eriksson"
+    given-names: "Lluis"
+    affiliation: "Independent Researcher, Ostersund, Sweden"
+    email: "editor@airr.science"
+version: "1.0.0"
+date-released: "2026-12-08"
+license: "MIT"
+url: "https://airr.science/papers/ARR-2026-3Q0VH7PMNV8C9VQE/"
+repository-code: "https://github.com/lluiseriksson/poincare-walls-lattice-ym-v2"
