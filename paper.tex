@@ -62,7 +62,7 @@ This completely self-contained Version~2 upgrade of \texttt{ARR-2026-3Q0VH7PMNV8
 (i)~\emph{Exact block-map reconciliation}: we prove the sharp operator-norm bounds $\norm{\Qavg A}^2 \le L^{2-d}\norm{A}^2$ and $\norm{\Qline A}^2 \le L\norm{A}^2$ for the single-line sum $(\Qline A)(y,k) = \sum_{r_k=0}^{L-1} A(Ly+r_k e_k,k)$, together with an explicit counterexample ($\norm{A}^2=L$, $\norm{\Qline A}^2=L^2$) demonstrating why transverse averaging in $\Qavg$ is mandatory for $L^{-1}$-contraction in $d \ge 3$;
 (ii)~\emph{Concrete $\su(N_c)$ and discrete Bochner--Weitzenb\"ock identity}: $\ip{A}{K_0 A} = \frac{1}{2}\norm{\curl\,A}^2 + \norm{\divg\,A}^2 = \mathcal{E}_{\mathrm{Dir}}(A)$ identically on $\Lambda_N$;
 (iii)~\emph{Weight-invariant sharp quadratic kernel walls (Wall~3A and Wall~3B)}: extending the constant-sector Wall~1 ($C_P \ge L^{d-2}/w$) and half-period square-wave Wall~2 ($C_P \ge L/9$ at $w=1, d\ge 3$), we construct explicit algebraic witnesses inside $\Fluct \cap \ker \Qavg \cap \ker \Qline$ forcing $C_P \ge L(L+2)/48$ (all $L=2M\ge 4, N'\ge 1, w\ge 0$) and $C_P \ge L(L+1)/12$ (all $L\ge 2$, even $N'$, $w\ge 0$), proving that \emph{no} scalar rescaling $w \ge 0$ of $Q$ removes the $\Omega(L^2)$ wall as $L \to \infty$; an exact discrete Fourier analysis closes the sharp optimum for even $N'$ as $C_P^*(d,L,2K';w) = \max\bigl(L^{d-2}/w,\,(4\sin^2(\pi/(2L)))^{-1}\bigr)$;
-(iv)~\emph{Constructive dimension-free block-Neumann upper bound and exact closure}: via $1$D path telescoping and zero-$d$-loss $d$-cube tensorization, we prove $\norm{A}^2 \le \frac{L^2-(L\bmod 2)}{8}\ip{A}{K_0 A} + L^{d-2}\norm{\Qavg A}^2$ uniformly for all $d, L, N' \ge 1$, giving exact machine-checked closure $C_P^* = 1/2$ at $L=2$ and $C_P^* = 1$ at $L=3$ (even $N'$, $w \ge L^{d-2}$);
+(iv)~\emph{Constructive dimension-free block-Neumann upper bound and exact closure}: via $1$D path telescoping and zero-$d$-loss $d$-cube tensorization, we prove $\norm{A}^2 \le \frac{L^2-(L\bmod 2)}{8}\ip{A}{K_0 A} + L^{d-2}\norm{\Qavg A}^2$ uniformly for all $d, L, N' \ge 1$, giving exact machine-checked closure $C_P^* = 1/2$ at $L=2$ (for $w \ge 2^{d-1}$ or on $\Fluct$, while $C_P^* = 1$ at Balaban weight $w = 2^{d-2}$ due to Wall~1) and $C_P^* = 1$ at $L=3$ (even $N'$, $w \ge 3^{d-2}$);
 (v)~\emph{Self-contained ordered-field Combes--Thomas engine}: at Balaban's weight $w = L^{d-2}$, the gauge-fixed covariance $K_{L,w,a} = K_0 + aw\,\Qavg^\dagger\Qavg$ obeys $N'$-uniform coercivity $c = \min(1,a)/\max(1,(L^2-(L\bmod 2))/8)$ and off-diagonal row-sum bound $B_{\mathrm{off}} = 2d+a$ with $\ell^\infty$-range $R = \max(1,L-1)$, yielding an explicit $N'$-uniform rational tilt base $\lambda = (1-\delta)^{-1} > 1$ for exponential Green-function decay.
 All algebraic, matricial $\su(N_c)$, Bochner--Weitzenb\"ock, Wall~1/2/3A/3B, block-Neumann, and Combes--Thomas theorems are machine-checked in standalone zero-Mathlib Lean~4.36.0 (40 audited theorems, \texttt{-DwarningAsError=true}, 0~\texttt{sorry}, 0~\texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), corroborated by an AST-audited zero-float exact rational Python/SymPy suite (5 suites, 6/6 \texttt{pytest -W error}).
 \end{abstract}
@@ -102,7 +102,7 @@ This Version~2 manuscript is completely self-contained and closes every item:
   \[
     C_P^*(d, L, 2K'; w) \;=\; \max\!\left(\frac{L^{d-2}}{w},\;\frac{1}{4\sin^2(\pi/(2L))}\right).
   \]
-  \item \textbf{Constructive Block-Neumann Upper Bound and Exact Machine-Checked Closure at $L=2,3$ (Section~\ref{sec:upper}):} Using $1$D path telescoping and zero-$d$-loss $d$-cube tensorization, we prove $\norm{A}^2 \le \frac{L^2-(L\bmod 2)}{8}\ip{A}{K_0 A} + L^{d-2}\norm{\Qavg A}^2$ uniformly in all $d, L, N' \ge 1$. At Balaban weight $w = L^{d-2}$, this yields the dimension- and volume-independent upper constant $C_{\mathrm{upper}} = \max\bigl(1, (L^2-(L\bmod 2))/8\bigr)$, which matches Wall~3B identically at $L=2$ ($C_P^* = 1/2$) and $L=3$ ($C_P^* = 1$).
+  \item \textbf{Constructive Block-Neumann Upper Bound and Exact Machine-Checked Closure at $L=2,3$ (Section~\ref{sec:upper}):} Using $1$D path telescoping and zero-$d$-loss $d$-cube tensorization, we prove $\norm{A}^2 \le \frac{L^2-(L\bmod 2)}{8}\ip{A}{K_0 A} + L^{d-2}\norm{\Qavg A}^2$ uniformly in all $d, L, N' \ge 1$. On the full space at Balaban weight $w = L^{d-2}$, this yields the dimension- and volume-independent upper constant $C_{\mathrm{upper}} = \max\bigl(1, (L^2-(L\bmod 2))/8\bigr)$ (which equals $1$ at $L=2,3$, matching Wall~1 at $L=2$ and both Wall~1 and Wall~3B at $L=3$); for $w \ge 2^{d-1}$ (or on $\Fluct$), the $L=2$ bound tightens and matches Wall~3B identically at $C_P^* = 1/2$.
   \item \textbf{Self-Contained Ordered-Field Combes--Thomas Engine (Section~\ref{sec:ct}):} We define $K_{L,w,a} = K_0 + aw\,\Qavg^\dagger\Qavg$ explicitly, establish its exact $\ell^\infty$-range $R = \max(1, L-1)$ and off-diagonal row-sum bound $B_{\mathrm{off}} = 2d + awL^{2-d}$ ($= 2d+a$ at $w = L^{d-2}$), and prove an abstract ordered-field Combes--Thomas kernel decay theorem yielding an explicit $N'$-uniform rational tilt base $\lambda = (1-\delta)^{-1} > 1$ without transcendental functions.
   \item \textbf{Standalone Zero-Mathlib Formalization and Zero-Float Exact Audit (Section~\ref{sec:formal}):} All algebraic, matricial, Bochner--Weitzenb\"ock, Wall~1/2/3A/3B, block-Neumann, and Combes--Thomas theorems are verified in standalone Lean~4.36.0 (40 audited theorems across two zero-Mathlib modules, \texttt{-DwarningAsError=true}, 0~\texttt{sorry}, 0~\texttt{native\_decide}, axioms strictly within \texttt{[propext, Classical.choice, Quot.sound]}), corroborated by an AST-audited zero-float exact rational Python/SymPy suite. This study contributes to an ongoing formally verified lattice-gauge program~\cite{eriksson2026arealaw,eriksson2026rootedtrees,eriksson2026amos,eriksson2026su2_2d,eriksson2026catalan,eriksson2026mastermap}.
 \end{itemize}
@@ -478,20 +478,20 @@ so $\phi_{\mathrm{anti}} \in \Fluct \cap \ker \Qavg \cap \ker \Qline$. Its Lapla
 Conversely, decomposing any $A$ on each block $B_L$ into its block average plus zero-mean fluctuation (as in Section~\ref{sec:upper}), the sharp $1$D discrete Neumann spectral gap on $P_L$ is $\lambda_1^{\mathrm{Neu}}(P_L) = 4\sin^2(\pi/(2L))$, which tensorizes to $B_L$ without $d$-factor loss and is dominated by the periodic torus energy $\mathcal{E}_{\mathrm{Dir}}(A) = \ip{A}{K_0 A}$. Thus $\norm{A}^2 \le (4\sin^2(\pi/(2L)))^{-1}\ip{A}{K_0 A} + L^{d-2}\norm{\Qavg A}^2$, establishing~\eqref{eq:exact-cp-star} together with Theorem~\ref{thm:wall1}.
 \end{proof}
 
-Table~\ref{tab:pinch} and Figure~\ref{fig:dichotomy} display the exact quantitative pinch between our purely algebraic machine-checked bounds (Wall~3A, Wall~3B, and Theorem~\ref{thm:upper-torus}) and the exact Fourier optimum~\eqref{eq:exact-cp-star}. Notably, our algebraic upper bound $\frac{L^2-(L\bmod 2)}{8} \sim 0.125\,L^2$ lies within a factor of $\pi^2/8 \approx 1.234$ of the exact transcendental asymptote $\frac{L^2}{\pi^2} \approx 0.1013\,L^2$, while Wall~3B $\frac{L(L+1)}{12} \sim 0.0833\,L^2$ lies within $\pi^2/12 \approx 0.822$---and both match the exact optimum with \emph{zero} gap at $L = 2$ and $L = 3$.
+Table~\ref{tab:pinch} and Figure~\ref{fig:dichotomy} display the exact quantitative pinch between our purely algebraic machine-checked bounds (Wall~3A, Wall~3B, and Theorem~\ref{thm:upper-torus}) and the exact Fourier fluctuation-sector optimum $(4\sin^2(\pi/(2L)))^{-1}$ of~\eqref{eq:exact-cp-star}. Notably, our algebraic upper bound $\frac{L^2-(L\bmod 2)}{8} \sim 0.125\,L^2$ lies within a factor of $\pi^2/8 \approx 1.234$ of the exact transcendental asymptote $\frac{L^2}{\pi^2} \approx 0.1013\,L^2$, while Wall~3B $\frac{L(L+1)}{12} \sim 0.0833\,L^2$ lies within $\pi^2/12 \approx 0.822$---and both match the exact fluctuation-sector optimum with \emph{zero} gap at $L = 2$ ($1/2$, realized on $\Omega^1$ for $w \ge 2^{d-1}$, whereas at $w = 2^{d-2}$ Wall~1 sets the full-space optimum to $\max(1, 1/2) = 1$) and $L = 3$ ($1$, for all $w \ge 3^{d-2}$).
 
 \begin{table}[t]
 \centering
-\caption{Exact two-sided block-Poincar\'e pinch at Balaban weight $w = L^{d-2}$ (even $N' = 2K'$, any $d \ge 1, N_c \ge 2$). Columns 2, 3, and 5 are purely algebraic rational expressions machine-checked in Lean~4.36.0; Column 4 is the exact Fourier optimum from Proposition~\ref{prop:fourier}, verified symbolically in SymPy.}
+\caption{Exact two-sided block-Poincar\'e pinch on $\Fluct$ and on the full space $\Omega^1$ (even $N' = 2K'$, any $d \ge 1, N_c \ge 2$). Columns 2, 3, and 5 are purely algebraic rational bounds machine-checked in Lean~4.36.0; Column 4 is the exact fluctuation-sector Fourier optimum $(4\sin^2(\pi/(2L)))^{-1}$ from Proposition~\ref{prop:fourier} (verified symbolically in SymPy). On $\Omega^1$, the optimal constant is $\max(L^{d-2}/w, C_{P,\mathrm{fluct}}^*)$: at $L = 2$ ($\dagger$), this equals $1$ at Balaban weight $w = 2^{d-2}$ (by Wall~1) and $1/2$ for $w \ge 2^{d-1}$ (or on $\Fluct$); for $L \ge 3$ and $w \ge L^{d-2}$, it equals Column~4 (closing identically at $1$ for $L=3$, Corollary~\ref{thm:exact-closure}).}
 \label{tab:pinch}
 \footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}cccccc@{}}
 \toprule
-$L$ & Wall~3A (all $N'$) & Wall~3B (even $N'$) & Exact $C_P^*$ (Fourier) & Alg.\ Upper Bound & Exact Closure? \\
+$L$ & Wall~3A (all $N'$) & Wall~3B (even $N'$) & Exact $C_{P,\mathrm{fluct}}^*$ (Fourier) & Block-Neumann UB & Exact Closure? \\
     & $\dfrac{L(L+2)}{48}$ & $\dfrac{L(L+1)}{12}$ & $\dfrac{1}{4\sin^2(\pi/(2L))}$ & $\dfrac{L^2 - (L\bmod 2)}{8}$ & (Lean~4) \\
 \midrule
-$2$ & --- & $1/2$ & $1/2 = 0.5000$ & $1/2$ & \textbf{Exact ($1/2$)} \\
+$2$ & --- & $1/2$ & $1/2 = 0.5000$ & $1/2$ & \textbf{Exact ($1/2^\dagger$)} \\
 $3$ & --- & $1$ & $1 = 1.0000$ & $1$ & \textbf{Exact ($1$)} \\
 $4$ & $1/2$ & $5/3 \approx 1.667$ & $1 + \sqrt{2}/2 \approx 1.707$ & $2$ & $[5/3,\,2]$ \\
 $6$ & $1$ & $7/2 = 3.500$ & $2 + \sqrt{3} \approx 3.732$ & $9/2 = 4.500$ & $[7/2,\,9/2]$ \\
@@ -505,7 +505,7 @@ Asymp. & $L^2/48$ & $L^2/12 \approx 0.083L^2$ & $L^2/\pi^2 \approx 0.101L^2$ & $
 \begin{figure}[t]
   \centering
   \includegraphics[width=0.96\linewidth]{figures/fig1_poincare_dichotomy.pdf}
-  \caption{The Volume-Uniform Poincar\'e Dichotomy. \emph{Left:} At Balaban weight $w = L^{d-2}$, the exact optimal constant $C_P^*$ (solid curve) is sandwiched tightly between the weight-invariant algebraic kernel walls Wall~3A ($L(L+2)/48$) and Wall~3B ($L(L+1)/12$) and the constructive dimension-free block-Neumann upper bound $(L^2-(L\bmod 2))/8$, closing identically at $L = 2$ ($1/2$) and $L = 3$ ($1$) and proving an irremovable $\Theta(L^2)$ wall as $L \to \infty$. \emph{Right:} Fixing $L \in \{2,3,4,8\}$ and scaling the coarse volume $N' \to \infty$, the upper bound and coercivity constant remain completely uniform in $N'$ and $d$.}
+  \caption{The Volume-Uniform Poincar\'e Dichotomy as a function of block scale $L$. \emph{(a) $d=3$ comparison:} The weight-invariant kernel walls Wall~3A ($L(L+2)/48$) and Wall~3B ($L(L+1)/12$) and the constructive block-Neumann upper bound $(L^2-(L\bmod 2))/8$ sandwich the exact fluctuation-sector optimum $(4\sin^2(\pi/(2L)))^{-1}$ (closing identically at $L=2$ for $w \ge 2^{d-1}$ or $\Fluct$, and at $L=3$) and asymptotically dominate both unweighted Wall~1 ($L$) and Version~1 Wall~2 ($L/9$). \emph{(b) Dimension scaling ($d=4,5$) and Balaban rescaling:} Choosing Balaban weight $w = L^{d-2}$ eliminates the $L^{d-2}$ constant-sector wall across all dimensions $d$—producing the $N'$- and $d$-uniform full-space curve $\max(1, (4\sin^2(\pi/(2L)))^{-1})$ (equal to $1$ at $L=2,3$)—while the $\Theta(L^2)$ kernel wall persists for every $w \ge 0$.}
   \label{fig:dichotomy}
 \end{figure}
 
@@ -638,7 +638,7 @@ Likewise, since $(\Qavg A)(y,k) = L^{-(d-1)}\sum_{r\in B_L} A(Ly+r,k)$, its adjo
   \;=\; \delta_{k,k'}\, L^{2-2d}\,\mathbf{1}_{\{\mathrm{blk}(x) = \mathrm{blk}(x')\}}.
 \end{equation}
 
-Equip $E$ with the periodic $\ell^\infty$ torus bond metric
+Equip $E$ with the periodic $\ell^\infty$ torus bond pseudometric (depending only on the base site $x$, which suffices for Theorem~\ref{thm:ct-abstract} since only reflexivity and the triangle inequality are used):
 \[
   \mathrm{dist}_{\infty}\bigl((x,k),(x',k')\bigr) \;:=\; \max_{0 \le j < d} \min\bigl(|x_j - x'_j|,\; N - |x_j - x'_j|\bigr).
 \]
@@ -656,7 +656,7 @@ For every $d, L, N' \ge 1$ and $a, w > 0$, the symmetric matrix $K = K_{L,w,a}$ 
 \end{enumerate}
 \end{proposition}
 \begin{proof}
-Nearest-neighbor torus edges have $\mathrm{dist}_\infty = 1$, and any two sites in the same $L$-cube $B_L$ satisfy $|r_j - r'_j| \le L - 1$, giving range $R = \max(1, L-1)$. For the off-diagonal sum at fixed $q = (x,k)$, $K_0$ contributes at most $2d$ (exact value $2d$ for $N \ge 3$, smaller for $N \le 2$), while $aw\,\Qavg^\dagger\Qavg$ contributes $aw L^{2-2d}$ on each of the $L^d - 1$ other sites $x' \neq x$ in the same block $\mathrm{blk}(x)$, totaling $aw L^{2-2d}(L^d - 1) < aw L^{2-d}$. At $w = L^{d-2}$, $aw L^{2-d} = a$.
+Nearest-neighbor torus edges have $\mathrm{dist}_\infty = 1$, and any two sites in the same $L$-cube $B_L$ satisfy $|r_j - r'_j| \le L - 1$, giving range $R = \max(1, L-1)$. For the off-diagonal sum at fixed $q = (x,k)$, $K_0$ contributes at most $2d$ (exact value $2d$ for all $N \ge 2$---since at $N=2$, $\tau_j x = \tau_j^{-1} x \neq x$ carries off-diagonal entry $-2$ per axis, still summing to $2d$---and $0$ for $N=1$), while $aw\,\Qavg^\dagger\Qavg$ contributes $aw L^{2-2d}$ on each of the $L^d - 1$ other sites $x' \neq x$ in the same block $\mathrm{blk}(x)$, totaling $aw L^{2-2d}(L^d - 1) < aw L^{2-d}$. At $w = L^{d-2}$, $aw L^{2-d} = a$.
 \end{proof}
 
 \subsection{Ordered-Field Combes--Thomas Exponential Kernel Decay Theorem}
@@ -681,7 +681,7 @@ Inverting both sides gives $\lambda^R = (1-\delta)^{-R} \le 1 + \beta$, i.e., $\
 
 \begin{theorem}[Self-Contained Ordered-Field Combes--Thomas Kernel Decay]
 \label{thm:ct-abstract}
-Let $(E, \mathrm{dist})$ be a finite space with integer-valued metric satisfying $\mathrm{dist}(p,p)=0$ and the triangle inequality $\mathrm{dist}(q,p_0) \le \mathrm{dist}(p,p_0) + \mathrm{dist}(q,p)$ (and symmetrically $\mathrm{dist}(p,p_0) \le \mathrm{dist}(q,p_0) + \mathrm{dist}(q,p)$).
+Let $(E, \mathrm{dist})$ be a finite set with integer-valued pseudometric satisfying $\mathrm{dist}(p,p)=0$ and the triangle inequality $\mathrm{dist}(q,p_0) \le \mathrm{dist}(p,p_0) + \mathrm{dist}(q,p)$ (and symmetrically $\mathrm{dist}(p,p_0) \le \mathrm{dist}(q,p_0) + \mathrm{dist}(q,p)$).
 Let $K, M : E \times E \to F$ satisfy:
 \begin{enumerate}[leftmargin=*,itemsep=1pt]
   \item $M_{q,p} = M_{p,q} \ge 0$, $|K_{q,p}| \le M_{q,p}$, $M_{q,p} = 0$ for $\mathrm{dist}(q,p) > R$, and $\sum_{p \neq q} M_{q,p} \le B_{\mathrm{off}}$;
@@ -718,7 +718,11 @@ On the other hand, since $w_p = \varphi(p) u_p$ and $(Ku)_q = \delta_{q,p_0} v$ 
   = \sum_{q} \varphi(q)\,\ip{w_q}{\sum_p K_{q,p} u_p}
   = \varphi(p_0)\,\ip{w_{p_0}}{v} = \ip{w_{p_0}}{v}.
 \]
-By Cauchy--Schwarz, $\frac{c}{2}\norm{w}^2 \le \ip{w_{p_0}}{v} \le \norm{w_{p_0}}\norm{v} \le \norm{w}\norm{v}$, whence $\norm{w}^2 \le (2/c)^2 \norm{v}^2$.
+Squaring the non-negative inequality $0 \le \frac{c}{2}\norm{w}^2 \le \ip{w_{p_0}}{v}$ and applying Cauchy--Schwarz directly in squared form (requiring no square roots in $F$) yields
+\[
+  \left(\frac{c}{2}\norm{w}^2\right)^2 \;\le\; \ip{w_{p_0}}{v}^2 \;\le\; \norm{w_{p_0}}^2 \norm{v}^2 \;\le\; \norm{w}^2 \norm{v}^2.
+\]
+If $\norm{w}^2 = 0$, the bound is trivial; otherwise canceling $\norm{w}^2 > 0$ and dividing by $(c/2)^2 > 0$ gives $\norm{w}^2 \le (2/c)^2 \norm{v}^2$.
 Finally, $\lambda^{2\mathrm{dist}(q,p_0)}\norm{u_q}^2 = \norm{w_q}^2 \le \norm{w}^2 \le (2/c)^2\norm{v}^2$.
 \end{proof}
 
@@ -745,11 +749,11 @@ Then \textbf{uniformly for every coarse lattice extent $N' \ge 1$} and every $N_
 \end{enumerate}
 \end{theorem}
 
-Table~\ref{tab:ct} lists exact rational certificates generated by our zero-float Python suite and Figure~\ref{fig:ct} visualizes the $N'$-uniform exponential envelope alongside a direct exact rational matrix-inversion check via SymPy \texttt{LUsolve} on $d=1, L=2, N=8$ (Table~\ref{tab:direct-inv}).
+Table~\ref{tab:ct} lists exact rational certificates generated by our zero-float Python suite, Figure~\ref{fig:ct} visualizes the $d=4$ Combes--Thomas decay rate collapse and $N'$-uniform exponential decay envelopes, and Table~\ref{tab:direct-inv} presents a direct exact rational matrix-inversion check via SymPy \texttt{LUsolve} on $d=1, L=2, N=8$.
 
 \begin{table}[t]
 \centering
-\caption{Exact rational $N'$-uniform Combes--Thomas certificates for $K_{L,L^{d-2},a}$ at $a = 1$ (valid simultaneously for ALL $N' \ge 1$). Every rational tilt base $\lambda$ and tilt budget $B_{\mathrm{off}}(\lambda^R - 1) \le c/2$ is verified in exact arithmetic over $\Q$ (zero floats).}
+\caption{Exact rational $N'$-uniform Combes--Thomas certificates for $K_{L,L^{d-2},a}$ at $a = 1$ (valid simultaneously for ALL $N' \ge 1$). Every rational tilt base $\lambda$ and tilt budget $B_{\mathrm{off}}(\lambda^R - 1) \le c/2$ is verified in exact arithmetic over $\Q$ (zero floats); for $L = 8$, the exact 20-digit rational fractions ($11956613598179086417/192039089861590000000$ in $d=3$ and $7631516994664068871/122468155100790685056$ in $d=4$, stored verbatim in \texttt{data/verification\_certificates.json}) are displayed with outward-safe upper bounds.}
 \label{tab:ct}
 \small
 \begin{tabular}{@{}ccccccc@{}}
@@ -757,14 +761,14 @@ Table~\ref{tab:ct} lists exact rational certificates generated by our zero-float
 $(d, L)$ & $R$ & $C_{\mathrm{up}}$ & $c$ & $B_{\mathrm{off}}$ & Exact Rational $\lambda$ & Budget $B_{\mathrm{off}}(\lambda^R-1) \le c/2$ \\
 \midrule
 $(3,2)$ & $1$ & $1$ & $1$   & $7$ & $15/14 \approx 1.07143$     & $1/2 \le 1/2$ (exact) \\
-$(3,3)$ & $2$ & $1$ & $1$   & $7$ & $30/29 \approx 1.03448$     & $413/841 \approx 0.4911 \le 1/2$ \\
-$(3,4)$ & $3$ & $2$ & $1/2$ & $7$ & $87/86 \approx 1.01163$     & $157129/636056 \approx 0.2470 \le 1/4$ \\
-$(3,8)$ & $7$ & $8$ & $1/8$ & $7$ & $791/790 \approx 1.00127$   & $0.06226 \le 1/16$ \\
+$(3,3)$ & $2$ & $1$ & $1$   & $7$ & $30/29 \approx 1.03448$     & $413/841 < 0.4911 \le 1/2$ \\
+$(3,4)$ & $3$ & $2$ & $1/2$ & $7$ & $87/86 \approx 1.01163$     & $157129/636056 < 0.2471 \le 1/4$ \\
+$(3,8)$ & $7$ & $8$ & $1/8$ & $7$ & $791/790 \approx 1.00127$   & $< 0.06227 < 1/16$ (exact in JSON) \\
 \midrule
 $(4,2)$ & $1$ & $1$ & $1$   & $9$ & $19/18 \approx 1.05556$     & $1/2 \le 1/2$ (exact) \\
-$(4,3)$ & $2$ & $1$ & $1$   & $9$ & $38/37 \approx 1.02703$     & $675/1369 \approx 0.4931 \le 1/2$ \\
-$(4,4)$ & $3$ & $2$ & $1/2$ & $9$ & $111/110 \approx 1.00909$   & $329679/1331000 \approx 0.2477 \le 1/4$ \\
-$(4,8)$ & $7$ & $8$ & $1/8$ & $9$ & $1015/1014 \approx 1.00099$ & $0.06231 \le 1/16$ \\
+$(4,3)$ & $2$ & $1$ & $1$   & $9$ & $38/37 \approx 1.02703$     & $675/1369 < 0.4931 \le 1/2$ \\
+$(4,4)$ & $3$ & $2$ & $1/2$ & $9$ & $111/110 \approx 1.00909$   & $329679/1331000 < 0.2477 \le 1/4$ \\
+$(4,8)$ & $7$ & $8$ & $1/8$ & $9$ & $1015/1014 \approx 1.00099$ & $< 0.06232 < 1/16$ (exact in JSON) \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -787,8 +791,8 @@ $\lambda^{\mathrm{dist}} u_q \le 2$ & $0.510$ & $0.143$ & $0.071$ & $0.023$ & $0
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=0.96\linewidth]{figures/fig2_combes_thomas_decay.pdf}
-  \caption{$N'$-Uniform Combes--Thomas Exponential Decay. \emph{Left:} Certified rational decay envelopes $(2/c)\lambda^{-\mathrm{dist}}$ for $K_{L,L^{d-2},1}^{-1}$ in $d=3$ and $d=4$ at $L = 2, 3, 4$, valid uniformly for every coarse volume $N' \ge 1$. \emph{Right:} Exact rational Green-function column $u_q = (K_{2,2^{-1},1}^{-1})_{q,0}$ on $d=1, L=2, N=8$ computed via SymPy \texttt{LUsolve} strictly beneath the certified Combes--Thomas envelope.}
+  \includegraphics[width=0.98\linewidth]{figures/fig2_combes_thomas_decay.pdf}
+  \caption{Thermodynamic $N'$-Uniform Combes--Thomas Exponential Decay in $d = 4$ ($a = 1$). \emph{(a) Decay rate versus block scale $L$:} Under Balaban weight $w = L^2$, the machine-checked rational rate $\ln\lambda_{\mathrm{rat}}$ closely tracks the optimal $\frac{1}{R}\ln(1+\beta)$ uniformly for all coarse extents $N' \ge 1$ (both decaying as $O(L^{-3})$ due to the $O(L^2)$ Poincar\'e wall and range $R=L-1$), strictly outperforming the unweighted $w = 1$ rate ($c = L^{-2}$). \emph{(b) Decay envelopes versus distance:} Certified $N'$-uniform exponential envelopes $(2/c)\lambda^{-r}$ for $K_{L,L^2,1}^{-1}$ at fixed $L \in \{2, 3, 4\}$ across torus $\ell^\infty$ bond pseudometric $r = \mathrm{dist}_\infty(q, p_0)$.}
   \label{fig:ct}
 \end{figure}
 
@@ -852,7 +856,7 @@ We have completely resolved the flat and fluctuation-sector block-Poincar\'e pro
 First, reconciling the Version~1 normalization discrepancy, we proved that transverse averaging in $\Qavg$ is strictly necessary for the sharp contraction $\norm{\Qavg A}^2 \le L^{2-d}\norm{A}^2$, whereas the single-line sum $\Qline$ amplifies axial segments up to $L\norm{A}^2$.
 Second, we established a complete two-sided dichotomy separating the two asymptotic limits:
 as the block scale $L \to \infty$, weight-invariant kernel modes in $\Fluct \cap \ker \Qavg \cap \ker \Qline$ enforce an irremovable $\Theta(L^2)$ wall ($C_P \ge L(L+2)/48$ for all $N' \ge 1$, $C_P \ge L(L+1)/12$ and exact $C_P^* = (4\sin^2(\pi/(2L)))^{-1}$ for even $N'$) regardless of the coarse weight $w \ge 0$;
-conversely, at any fixed block scale $L$ with Balaban's canonical weight $w = L^{d-2}$, our constructive block-Neumann upper bound yields a dimension- and volume-independent coercivity constant $C_{\mathrm{upper}} = \max(1, (L^2-(L\bmod 2))/8)$ (exact at $L=2$ and $L=3$) that drives a fully machine-checked, $N'$-uniform rational Combes--Thomas exponential decay bound for $K_{L, L^{d-2}, a}^{-1}$.
+conversely, at any fixed block scale $L$ with Balaban's canonical weight $w = L^{d-2}$, our constructive block-Neumann upper bound yields a dimension- and volume-independent coercivity constant $C_{\mathrm{upper}} = \max(1, (L^2-(L\bmod 2))/8)$ (matching the exact full-space optimum $1$ at $L=2,3$, and tightening to the exact optimum $1/2$ at $L=2$ for $w \ge 2^{d-1}$ or on $\Fluct$) that drives a fully machine-checked, $N'$-uniform rational Combes--Thomas exponential decay bound for $K_{L, L^{d-2}, a}^{-1}$.
 All algebraic and analytic mechanisms are self-contained, verified in standalone zero-Mathlib Lean~4.36.0 (40 audited theorems), and cross-checked with AST-audited zero-float exact rational arithmetic.
 
 \bibliographystyle{plain}

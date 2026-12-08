@@ -29,7 +29,7 @@ FIG_DIR.mkdir(parents=True, exist_ok=True)
 
 def make_fig1() -> None:
     """Figure 1: Two-sided sharp scaling envelope of optimal block-Poincare constant C_P^*(d, L, N'; w)."""
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.8), dpi=300)
+    fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.0), dpi=300)
 
     Ls_all = np.arange(2, 25)
     Ls_even = np.arange(4, 25, 2)
@@ -45,12 +45,12 @@ def make_fig1() -> None:
     # Panel (a): d = 3, unweighted w = 1 vs Balaban weight w = L^(d-2)
     ax = axes[0]
     ax.plot(Ls_all, c_upper, "k-", lw=2.0, label=r"Upper bound $(L^2 - (L\,\mathrm{mod}\,2))/8$ (Lean 4)")
-    ax.plot(Ls_all, c_neu_exact, "b-", lw=1.7, label=r"Exact $C_P^* = (4\sin^2(\pi/2L))^{-1}$ (even $N'$)")
+    ax.plot(Ls_all, c_neu_exact, "b-", lw=1.7, label=r"Fluct / $w\geq 2^{d-1}$ exact $(4\sin^2(\pi/2L))^{-1}$ (even $N'$)")
     ax.plot(Ls_all, c_ramp, "g--", lw=1.6, label=r"Wall 3B ramp $L(L+1)/12$ (Lean 4, $\forall w$)")
     ax.plot(Ls_even, c_tri, "m-.", lw=1.5, label=r"Wall 3A tri $L(L+2)/48$ (Lean 4, $\forall N',w$)")
     ax.plot(Ls_all, Ls_all, color="#d95f02", ls=":", lw=1.7, label=r"Wall 1 const $L^{d-2} = L$ ($w=1$ only)")
     ax.plot(Ls_even, c_wall2, color="#7570b3", ls=":", lw=1.5, label=r"v1 Wall 2 sq-wave $L/9$ ($w=1$)")
-    ax.fill_between(Ls_all, c_ramp, c_upper, color="#a6dba0", alpha=0.22, label=r"1.5$\times$ algebraic pinch (exact at $L=2,3$)")
+    ax.fill_between(Ls_all, c_ramp, c_upper, color="#a6dba0", alpha=0.22, label=r"1.5$\times$ Fluct pinch (exact at $L=2,3$)")
     ax.set_yscale("log")
     ax.set_xlabel(r"Block scale $L$")
     ax.set_ylabel(r"Poincaré constant $C_P$")
@@ -87,7 +87,7 @@ def make_fig1() -> None:
 
 def make_fig2() -> None:
     """Figure 2: Thermodynamic N'-uniform Combes-Thomas decay at fixed L vs L->infinity collapse."""
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.8), dpi=300)
+    fig, axes = plt.subplots(1, 2, figsize=(10.2, 4.0), dpi=300)
 
     # Panel (a): Certified N'-uniform decay rate theta(d=4, L, a=1, w=L^2) vs exact optimal log(1+beta)/R
     ax = axes[0]
@@ -120,7 +120,7 @@ def make_fig2() -> None:
     ax.set_yscale("log")
     ax.set_xlabel(r"Block scale $L$ (arbitrary coarse side $N' \geq 1$)")
     ax.set_ylabel(r"Exponential decay rate $\theta(4, L, a=1)$")
-    ax.set_title(r"(a) $N'$-uniform Combes--Thomas rate ($d=4, a=1$) collapses as $O(L^{-3})$")
+    ax.set_title(r"(a) $N'$-uniform CT rate ($d=4, a=1$): $O(L^{-3})$ collapse", fontsize=9.8)
     ax.set_xlim(2, 16)
     ax.legend(loc="upper right", frameon=True, framealpha=0.92)
 
@@ -140,13 +140,13 @@ def make_fig2() -> None:
         ax.plot(rs, env, color=colors[L], lw=1.9,
                 label=rf"$L={L}$ ($\forall N' \geq 1$): $c={c_bal:.2f}$, $\lambda={lam_bal:.4f}$")
     ax.set_yscale("log")
-    ax.set_xlabel(r"Torus $\ell^\infty$ bond distance $r = d_{\mathrm{bond}}(q, p_0)$")
+    ax.set_xlabel(r"Torus $\ell^\infty$ bond pseudometric $r = \mathrm{dist}_\infty(q, p_0)$")
     ax.set_ylabel(r"Kernel bound $\|(K_{L,w,a}^{-1})_{q,p_0}\|_{\mathrm{op}} \leq (2/c)\lambda^{-r}$")
-    ax.set_title(r"(b) Thermodynamic $N'$-uniform decay envelopes ($d=4, a=1, w=L^2$)")
+    ax.set_title(r"(b) $N'$-uniform decay envelopes ($d=4, a=1, w=L^2$)", fontsize=9.8)
     ax.set_xlim(0, 60)
     ax.legend(loc="upper right", frameon=True, framealpha=0.92)
 
-    fig.tight_layout()
+    fig.tight_layout(w_pad=2.4)
     out = FIG_DIR / "fig2_combes_thomas_decay.pdf"
     fig.savefig(out, format="pdf", bbox_inches="tight")
     plt.close(fig)

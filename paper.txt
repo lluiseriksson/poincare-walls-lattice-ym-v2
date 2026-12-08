@@ -22,7 +22,8 @@ curl + div† div
 and Balaban’s transversely averaged block operator (Qavg A)(y, k) = L
 r∈BL A(Ly +
 
-r, k), we analyze the weighted block-Poincaré inequality ∥A∥2 ≤ CP ⟨A, K0 A⟩ + w ∥Qavg A∥2 .
+2
+r, k), we analyze the weighted block-Poincaré inequality ∥A∥ ≤ CP ⟨A, K0 A⟩ + w ∥Qavg A∥2 .
 This completely self-contained Version 2 upgrade of ARR-2026-3Q0VH7PMNV8C9VQE resolves
 all normalization ambiguities and external dependencies of Version 1 and delivers five main
 advances: (i) Exact block-map reconciliation: we prove the sharp operator-norm bounds
@@ -32,7 +33,8 @@ PL−1
 2
 2
 rk =0 A(Ly + rk ek , k), together with an explicit counterexample (∥A∥ = L, ∥Qline A∥ = L )
-demonstrating why transverse averaging in Qavg is mandatory for L−1 -contraction in d ≥ 3;
+−1
+demonstrating why transverse averaging in Qavg is mandatory for L -contraction in d ≥ 3;
 (ii) Concrete su(Nc ) and discrete Bochner–Weitzenböck identity: ⟨A, K0 A⟩ = 12 ∥curl A∥2 +
 ∥div A∥2 = EDir (A) identically on ΛN ; (iii) Weight-invariant sharp quadratic kernel walls
 (Wall 3A and Wall 3B): extending the constant-sector Wall 1 (CP ≥ Ld−2 /w) and half-period
@@ -45,9 +47,10 @@ the sharp
 optimum for even N ′ as CP∗ (d, L, 2K ′ ; w) = max Ld−2 /w, (4 sin2 (π/(2L)))−1 ; (iv) Constructive dimension-free block-Neumann upper bound and exact closure: via 1D path telescoping
 2
 and zero-d-loss d-cube tensorization, we prove ∥A∥2 ≤ L −(L8mod 2) ⟨A, K0 A⟩ + Ld−2 ∥Qavg A∥2
-uniformly for all d, L, N ′ ≥ 1, giving exact machine-checked closure CP∗ = 1/2 at L = 2 and
-CP∗ = 1 at L = 3 (even N ′ , w ≥ Ld−2 ); (v) Self-contained ordered-field Combes–Thomas engine:
-at Balaban’s weight w = Ld−2 , the gauge-fixed covariance KL,w,a = K0 + aw Q†avg Qavg obeys
+uniformly for all d, L, N ′ ≥ 1, giving exact machine-checked closure CP∗ = 1/2 at L = 2 (for
+w ≥ 2d−1 or on Fluct, while CP∗ = 1 at Balaban weight w = 2d−2 due to Wall 1) and CP∗ = 1
+at L = 3 (even N ′ , w ≥ 3d−2 ); (v) Self-contained ordered-field Combes–Thomas engine: at
+Balaban’s weight w = Ld−2 , the gauge-fixed covariance KL,w,a = K0 + aw Q†avg Qavg obeys
 N ′ -uniform coercivity c = min(1, a)/ max(1, (L2 − (L mod 2))/8) and off-diagonal row-sum
 bound Boff = 2d + a with ℓ∞ -range R = max(1, L − 1), yielding an explicit N ′ -uniform
 rational tilt base λ = (1 − δ)−1 > 1 for exponential Green-function decay. All algebraic, matricial su(Nc ), Bochner–Weitzenböck, Wall 1/2/3A/3B, block-Neumann, and Combes–Thomas
@@ -55,10 +58,10 @@ theorems are machine-checked in standalone zero-Mathlib Lean 4.36.0 (40 audited 
 Classical.choice, Quot.sound]), corroborated by an AST-audited zero-float exact rational
 Python/SymPy suite (5 suites, 6/6 pytest -W error).
 
-Keywords: Lattice Yang–Mills; Balaban renormalization group; discrete Hodge Laplacian;
 1
 
-block-Poincaré inequality; discrete Bochner–Weitzenböck identity; Combes–Thomas exponential
+Keywords: Lattice Yang–Mills; Balaban renormalization group; discrete Hodge Laplacian;
+block-Poincaré inequality; discrete Bochner–Weitzenböck identity; Combes–Thomas exponential
 decay; Lean 4 formal verification.
 
 1
@@ -138,21 +141,22 @@ ramp forcing CP ≥ L(L + 1)/12 for all L ≥ 2, even N ′ , w ≥ 0 (Wall 3B).
 Fourier analysis closes the optimal constant for even N ′ as
 Ld−2
 1
-CP∗ (d, L, 2K ′ ; w) = max
 ,
 .
+CP∗ (d, L, 2K ′ ; w) = max
 2
 w
 4 sin (π/(2L))
 !
 
 • Constructive Block-Neumann Upper Bound and Exact Machine-Checked Closure
-at L = 2, 3 (Section 6): Using 1D path telescoping and zero-d-loss d-cube tensorization,
+at L = 2, 3 (Section 6): Using 1D path telescoping and zero-d-loss d-cube tensorization, we
 2
-we prove ∥A∥2 ≤ L −(L8mod 2) ⟨A, K0 A⟩ + Ld−2 ∥Qavg A∥2 uniformly in all d, L, N ′ ≥ 1. At
-Balaban weight w = Ld−2 , this yields the dimension- and volume-independent upper constant
-Cupper = max 1, (L2 − (L mod 2))/8 , which matches Wall 3B identically at L = 2 (CP∗ = 1/2)
-and L = 3 (CP∗ = 1).
+prove ∥A∥2 ≤ L −(L8mod 2) ⟨A, K0 A⟩ + Ld−2 ∥Qavg A∥2 uniformly in all d, L, N ′ ≥ 1. On the full
+space at Balaban weight w = Ld−2 , this yields the dimension- and volume-independent upper
+constant Cupper = max 1, (L2 − (L mod 2))/8 (which equals 1 at L = 2, 3, matching Wall 1 at
+L = 2 and both Wall 1 and Wall 3B at L = 3); for w ≥ 2d−1 (or on Fluct), the L = 2 bound
+tightens and matches Wall 3B identically at CP∗ = 1/2.
 • Self-Contained Ordered-Field Combes–Thomas Engine (Section 7): We define
 KL,w,a = K0 + aw Q†avg Qavg explicitly, establish its exact ℓ∞ -range R = max(1, L − 1) and
 off-diagonal row-sum bound Boff = 2d + awL2−d (= 2d + a at w = Ld−2 ), and prove an abstract
@@ -873,8 +877,8 @@ w > 0.
 ker Qavg ∩ ker Qline with exact discrete Laplacian eigenvalue λper (L) = 4 sin2 (π/L), forcing
 CP ≥
 
-1
 L2
+1
 ∼
 4π 2
 4 sin2 (π/L)
@@ -896,8 +900,9 @@ Ld−2
 = max
 ,
 .
+2
 w
-4 sin2 (π/(2L))
+4 sin (π/(2L))
 !
 
 CP∗ (d, L, 2K ′ ; w)
@@ -923,12 +928,12 @@ y0 iπ/(2L)
 
 !
 
-
-
-= (−1)y0 Re
-
 2
+= (−1) Re
 −2i sin(π/(2L))
+y0
+
+
 
 
 
@@ -942,22 +947,18 @@ Conversely, decomposing any A on each block BL into its block average plus zero-
 which tensorizes to BL without d-factor loss and is dominated by the periodic torus energy
 EDir (A) = ⟨A, K0 A⟩. Thus ∥A∥2 ≤ (4 sin2 (π/(2L)))−1 ⟨A, K0 A⟩+Ld−2 ∥Qavg A∥2 , establishing (22)
 together with Theorem 4.1.
-Table 1 and Figure 1 display the exact quantitative pinch between our purely algebraic
-machine-checked bounds (Wall 3A, Wall 3B, and Theorem 6.3) and the exact Fourier optimum (22).
-2
-Notably, our algebraic upper bound L −(L8mod 2) ∼ 0.125 L2 lies within a factor of π 2 /8 ≈ 1.234
-2
-of the exact transcendental asymptote Lπ2 ≈ 0.1013 L2 , while Wall 3B L(L+1)
-∼ 0.0833 L2 lies
-12
-2
-within π /12 ≈ 0.822—and both match the exact optimum with zero gap at L = 2 and L = 3.
+
 10
 
-Table 1: Exact two-sided block-Poincaré pinch at Balaban weight w = Ld−2 (even N ′ = 2K ′ , any
-d ≥ 1, Nc ≥ 2). Columns 2, 3, and 5 are purely algebraic rational expressions machine-checked in
-Lean 4.36.0; Column 4 is the exact Fourier optimum from Proposition 5.3, verified symbolically
-in SymPy.
+Table 1: Exact two-sided block-Poincaré pinch on Fluct and on the full space Ω1 (even
+N ′ = 2K ′ , any d ≥ 1, Nc ≥ 2). Columns 2, 3, and 5 are purely algebraic rational bounds
+machine-checked in Lean 4.36.0; Column 4 is the exact fluctuation-sector Fourier optimum
+(4 sin2 (π/(2L)))−1 from Proposition 5.3 (verified symbolically in SymPy). On Ω1 , the optimal
+∗
+constant is max(Ld−2 /w, CP,fluct
+): at L = 2 (†), this equals 1 at Balaban weight w = 2d−2 (by
+Wall 1) and 1/2 for w ≥ 2d−1 (or on Fluct); for L ≥ 3 and w ≥ Ld−2 , it equals Column 4 (closing
+identically at 1 for L = 3, Corollary 6.4).
 Wall 3A (all N ′ ) Wall 3B (even N ′ )
 L(L + 2)
 L(L + 1)
@@ -976,6 +977,11 @@ L
 1/2
 1
 
+1/2
+1
+5/3 ≈ 1.667
+7/2 = 3.500
+
 8
 
 5/3 ≈ 1.667
@@ -983,15 +989,6 @@ L
 Asymp.
 
 2
-
-Exact CP∗ (Fourier)
-1
-4 sin2 (π/(2L))
-
-1/2
-1
-5/3 ≈ 1.667
-7/2 = 3.500
 
 1/2 = 0.5000
 1√= 1.0000
@@ -1005,7 +1002,11 @@ p √3 ≈ 3.732
 6
 2
 
-2
+∗
+Exact CP,fluct
+(Fourier)
+1
+4 sin2 (π/(2L))
 
 2
 
@@ -1013,16 +1014,19 @@ L /12 ≈ 0.083L
 
 L /48
 
-Alg. Upper Bound Exact Closure?
+2
+
+2
+
+2
+
+L /π ≈ 0.101L
+
+Block-Neumann UB Exact Closure?
 L2 − (L mod 2)
 (Lean 4)
 8
-
-2
-
-2
-
-Exact (1/2)
+Exact (1/2† )
 Exact (1)
 [5/3, 2]
 [7/2, 9/2]
@@ -1037,99 +1041,21 @@ Exact (1)
 
 2
 
-L /π ≈ 0.101L
-
 2
 
 L /8 = 0.125L
 
 Tight Θ(L2 )
 
-(a) d = 3: Kernel Θ(L 2) dominates Wall 1 (L) & v1 Wall 2 (L/9) (b) Weight w = L d − 2 removes L d − 2 wall; Θ(L 2) kernel wall persists
-
-101
-Upper bound (L 2 − (L mod2))/8 (Lean 4)
-Exact CP* = (4sin2 (π/2L))−1 (even N )
-Wall 3B ramp L(L + 1)/12 (Lean 4, ∀w)
-Wall 3A tri L(L + 2)/48 (Lean 4, ∀N , w)
-Wall 1 const L d − 2 = L (w = 1 only)
-v1 Wall 2 sq-wave L/9 (w = 1)
-1.5× algebraic pinch (exact at L = 2, 3)
-0
-
-0
-
-100
-2.5
-
-5.0
-
-7.5
-
-10.0
-
-12.5
-
-15.0
-
-Block scale L
-
-17.5
-
-20.0
-
-Poincaré constant CP
-
-Poincaré constant CP
-
-104
-103
-102
-= 5, unweighted (w = 1): max(L 3, L 2/8)
-= 4, unweighted (w = 1): CP* ≥ L 2
-Balaban weight w = L d − 2 (∀d): max(1, (L 2−(L mod2))/8)
-Balaban exact CP* = max(1, (4sin2 (π/2L))−1)
-Period-L Fourier (4sin2 (π/L))−1 (∀N , w)
-Wall 3B ramp L(L + 1)/12 (∀d, w)
-d
-
-101
-
-d
-
-100
-
-22.5
-
-0
-
-2.5
-
-5.0
-
-7.5
-
-10.0
-
-12.5
-
-15.0
-
-Block scale L
-
-17.5
-
-20.0
-
-22.5
-
-Figure 1: The Volume-Uniform Poincaré Dichotomy. Left: At Balaban weight w = Ld−2 , the exact
-optimal constant CP∗ (solid curve) is sandwiched tightly between the weight-invariant algebraic
-kernel walls Wall 3A (L(L + 2)/48) and Wall 3B (L(L + 1)/12) and the constructive dimension-free
-block-Neumann upper bound (L2 − (L mod 2))/8, closing identically at L = 2 (1/2) and L = 3
-(1) and proving an irremovable Θ(L2 ) wall as L → ∞. Right: Fixing L ∈ {2, 3, 4, 8} and scaling
-the coarse volume N ′ → ∞, the upper bound and coercivity constant remain completely uniform
-in N ′ and d.
+Table 1 and Figure 1 display the exact quantitative pinch between our purely algebraic machinechecked bounds (Wall 3A, Wall 3B, and Theorem 6.3) and the exact Fourier fluctuation-sector
+2
+optimum (4 sin2 (π/(2L)))−1 of (22). Notably, our algebraic upper bound L −(L8mod 2) ∼ 0.125 L2
+2
+lies within a factor of π 2 /8 ≈ 1.234 of the exact transcendental asymptote Lπ2 ≈ 0.1013 L2 , while
+Wall 3B L(L+1)
+∼ 0.0833 L2 lies within π 2 /12 ≈ 0.822—and both match the exact fluctuation12
+sector optimum with zero gap at L = 2 (1/2, realized on Ω1 for w ≥ 2d−1 , whereas at w = 2d−2
+Wall 1 sets the full-space optimum to max(1, 1/2) = 1) and L = 3 (1, for all w ≥ 3d−2 ).
 
 6
 
@@ -1164,6 +1090,8 @@ r=0
 
 g(t + 1) − g(t) .
 
+(23)
+
 t=0
 
 Proof. Start from the exact pairwise variance identity
@@ -1185,11 +1113,7 @@ X
 2 r=0 s=0
 0≤r<s≤L−1
 
-11
-
-(23)
-
-For each pair r < s, telescope g(s) − g(r) =
+For each pair r < s, telescope g(s) − g(r) =
 over the s − r summands:
 
 t=r (g(t + 1) − g(t)) and apply Cauchy–Schwarz
@@ -1200,33 +1124,124 @@ Ps−1
 
 s−1
 X
+t=r
+
+11
 
 2
 
 g(t + 1) − g(t) .
 
-t=r
+(a) d = 3: Kernel Θ(L 2) dominates Wall 1 (L) & v1 Wall 2 (L/9)
 
+(b) Weight w = L d − 2 removes L d − 2 wall; Θ(L 2) kernel wall persists
+
+101
+Upper bound (L 2 − (L mod2))/8 (Lean 4)
+Fluct / w ≥ 2d − 1 exact (4sin2 (π/2L))−1 (even N )
+Wall 3B ramp L(L + 1)/12 (Lean 4, ∀w)
+Wall 3A tri L(L + 2)/48 (Lean 4, ∀N , w)
+Wall 1 const L d − 2 = L (w = 1 only)
+v1 Wall 2 sq-wave L/9 (w = 1)
+1.5× Fluct pinch (exact at L = 2, 3)
+0
+
+Poincaré constant CP
+
+Poincaré constant CP
+
+104
+103
+102
+= 5, unweighted (w = 1): max(L 3, L 2/8)
+= 4, unweighted (w = 1): CP* ≥ L 2
+Balaban weight w = L d − 2 (∀d): max(1, (L 2−(L mod2))/8)
+Balaban exact CP* = max(1, (4sin2 (π/2L))−1)
+Period-L Fourier (4sin2 (π/L))−1 (∀N , w)
+Wall 3B ramp L(L + 1)/12 (∀d, w)
+d
+
+101
+
+d
+
+0
+
+100
+
+2.5
+
+5.0
+
+7.5
+
+10.0
+
+12.5
+
+15.0
+
+Block scale L
+
+17.5
+
+20.0
+
+100
+
+0
+
+22.5
+
+2.5
+
+5.0
+
+7.5
+
+10.0
+
+12.5
+
+15.0
+
+Block scale L
+
+17.5
+
+20.0
+
+22.5
+
+Figure 1: The Volume-Uniform Poincaré Dichotomy as a function of block scale L. (a) d = 3
+comparison: The weight-invariant kernel walls Wall 3A (L(L + 2)/48) and Wall 3B (L(L + 1)/12)
+and the constructive block-Neumann upper bound (L2 − (L mod 2))/8 sandwich the exact
+fluctuation-sector optimum (4 sin2 (π/(2L)))−1 (closing identically at L = 2 for w ≥ 2d−1 or
+Fluct, and at L = 3) and asymptotically dominate both unweighted Wall 1 (L) and Version 1
+Wall 2 (L/9). (b) Dimension scaling (d = 4, 5) and Balaban rescaling: Choosing Balaban weight
+w = Ld−2 eliminates the Ld−2 constant-sector wall across all dimensions d—producing the N ′ and d-uniform full-space curve max(1, (4 sin2 (π/(2L)))−1 ) (equal to 1 at L = 2, 3)—while the
+Θ(L2 ) kernel wall persists for every w ≥ 0.
 Summing over 0 ≤ r < s ≤ L − 1 and interchanging the order of summation yields
 L
 
 L−1
 X
 
-L−2
-X
+(g(r) − ḡ) ≤
+2
 
 r=0
 
-t=0
-
-(g(r) − ḡ)2 ≤
+L−2
+X
 
 2
 
 WL (t) g(t + 1) − g(t) ,
 
 WL (t) :=
+
+t=0
 
 t L−1
 X
@@ -1288,14 +1303,16 @@ Then, with zero dimensional factor loss,
 
 X
 
-(f (r) − f¯)2 ≤ L2 − (L mod 2) Ecube (f ).
 
-
-(24)
+(f (r) − f¯)2 ≤ L2 − (L mod 2) Ecube (f ).
 
 r∈BL
 
-Proof. We proceed by induction on d. For d = 0, BL is a singleton and both sides vanish. For
+12
+
+(24)
+
+Proof. We proceed by induction on d. For d = 0, BL is a singleton and both sides vanish. For
 d + 1, write r = (i, y) ∈ {0, . . . , L − 1} × {0, . . . , L − 1}d , define the d-dimensional slice means
 P
 P
@@ -1304,12 +1321,13 @@ i=0 µ(i). By the orthogonal variance decomposition
 on each slice i,
 L−1
 XX
-i=0
-
-y
 
 2
 f (i, y) − f¯ =
+
+y
+
+i=0
 
 L−1
 XX
@@ -1341,19 +1359,22 @@ difference µ(t + 1) − µ(t) = L−d y (f (t + 1, y) − f (t, y)) gives
 L−1
 X
 
+(µ(i) − f¯)2 ≤ (L2 − (L mod 2)) Ld
+
 L−2
 X
 
-i=0
+(µ(t + 1) − µ(t))2
 
 t=0
+
+i=0
+
+≤ (L2 − (L mod 2))
+
 X L−2
 X
 
-(µ(i) − f¯)2 ≤ (L2 − (L mod 2)) Ld
-≤ (L2 − (L mod 2))
-
-(µ(t + 1) − µ(t))2
 (f (t + 1, y) − f (t, y))2 .
 
 y
@@ -1361,9 +1382,7 @@ y
 t=0
 
 Adding the two parts recovers Ecube (f ) with the identical coefficient L2 − (L mod 2).
-12
-
-Theorem 6.3 (Constructive N ′ -Uniform Block-Poincaré Upper Bound and Exact Closure at
+Theorem 6.3 (Constructive N ′ -Uniform Block-Poincaré Upper Bound and Exact Closure at
 L = 2, 3). For every d ≥ 1, L ≥ 1, N ′ ≥ 1, m ≥ 0, and every A ∈ Ω1 (ΛN ; F m ):
 ∥A∥2 ≤
 
@@ -1430,8 +1449,9 @@ for Qavg is exactly CP∗ = 1/2 (Theorem 5.2 lower bound 2 · 3/12 = 1/2 equals 
 upper bound (4 − 0)/8 = 1/2).
 • At L = 3 and any w ≥ 3d−2 (Balaban weight), the optimal constant for Qavg is exactly CP∗ = 1
 (Theorem 5.2 lower bound 3 · 4/12 = 1 equals Theorem 6.3 upper bound (9 − 1)/8 = 1).
+13
 
-7
+7
 
 Self-Contained Combes–Thomas Exponential Decay Engine
 and Thermodynamic N ′ -Uniform Bounds
@@ -1457,18 +1477,18 @@ Laplacian −∆ΛN :
 
 d−1
 X
-j=0
-
-13
 
 δx′ ,τj x + δx′ ,τ −1 x
-j
+
+j=0
 
 
 
 .
 
-Likewise, since (Qavg A)(y, k) = L−(d−1) r∈BL A(Ly + r, k), its adjoint Q†avg replicates each block
+j
+
+Likewise, since (Qavg A)(y, k) = L−(d−1) r∈BL A(Ly + r, k), its adjoint Q†avg replicates each block
 average across all Ld sites of that block with factor L−(d−1) . Therefore, writing blk(x) = y ∈ ΛN ′
 for the unique coarse block containing x,
 P
@@ -1479,7 +1499,8 @@ Q†avg Qavg (x,k),(x′ ,k′ ) = δk,k′ L2−2d 1{blk(x)=blk(x′ )} .
 
 
 
-Equip E with the periodic ℓ∞ torus bond metric
+Equip E with the periodic ℓ∞ torus bond pseudometric (depending only on the base site x,
+which suffices for Theorem 7.3 since only reflexivity and the triangle inequality are used):
 dist∞ (x, k), (x′ , k ′ ) := max min |xj − x′j |, N − |xj − x′j | .
 
 
@@ -1501,13 +1522,16 @@ p̸=q
 
 At Balaban’s canonical weight w = Ld−2 , Boff = 2d + a is completely independent of both N ′
 and L!
-Proof. Nearest-neighbor torus edges have dist∞ = 1, and any two sites in the same L-cube BL
-satisfy |rj − rj′ | ≤ L − 1, giving range R = max(1, L − 1). For the off-diagonal sum at fixed
-q = (x, k), K0 contributes at most 2d (exact value 2d for N ≥ 3, smaller for N ≤ 2), while
-aw Q†avg Qavg contributes awL2−2d on each of the Ld − 1 other sites x′ ̸= x in the same block
+Proof. Nearest-neighbor torus edges have dist∞ = 1, and any two sites in the same L-cube
+BL satisfy |rj − rj′ | ≤ L − 1, giving range R = max(1, L − 1). For the off-diagonal sum at
+fixed q = (x, k), K0 contributes at most 2d (exact value 2d for all N ≥ 2—since at N = 2,
+τj x = τj−1 x ̸= x carries off-diagonal entry −2 per axis, still summing to 2d—and 0 for N = 1),
+while aw Q†avg Qavg contributes awL2−2d on each of the Ld − 1 other sites x′ ̸= x in the same block
 blk(x), totaling awL2−2d (Ld − 1) < awL2−d . At w = Ld−2 , awL2−d = a.
 
-7.2
+14
+
+7.2
 
 Ordered-Field Combes–Thomas Exponential Kernel Decay Theorem
 
@@ -1543,8 +1567,8 @@ Bernoulli’s inequality (1 − δ)R ≥ 1 − Rδ (proved by induction on R sin
 1+β
 
 Inverting both sides gives λR = (1 − δ)−R ≤ 1 + β, i.e., λR − 1 ≤ β.
-Theorem 7.3 (Self-Contained Ordered-Field Combes–Thomas Kernel Decay). Let (E, dist)
-be a finite space with integer-valued metric satisfying dist(p, p) = 0 and the triangle inequality
+Theorem 7.3 (Self-Contained Ordered-Field Combes–Thomas Kernel Decay). Let (E, dist) be
+a finite set with integer-valued pseudometric satisfying dist(p, p) = 0 and the triangle inequality
 dist(q, p0 ) ≤ dist(p, p0 ) + dist(q, p) (and symmetrically dist(p, p0 ) ≤ dist(q, p0 ) + dist(q, p)). Let
 K, M : E × E → F satisfy:
 1. Mq,p = Mp,q ≥ 0, |Kq,p | ≤ Mq,p , Mq,p = 0 for dist(q, p) > R, and
@@ -1552,33 +1576,29 @@ K, M : E × E → F satisfy:
 
 P
 
+q ∥wq ∥
+
+2 ≤
+
+q,p Kq,p ⟨wq , wp ⟩ for all w : E → F
+
+P
+
 p̸=q Mq,p ≤ Boff ;
 
 P
 
-P
-2
 m (c > 0);
-q ∥wq ∥ ≤
-q,p Kq,p ⟨wq , wp ⟩ for all w : E → F
 
 3. Tilt budget: λ > 1 satisfies Boff (λR − 1) ≤ c/2.
-14
-
-Then for any root p0 ∈ E, source vector v ∈ F m , and solution u : E → F m of (Ku)q = δq,p0 v, we
+Then for any root p0 ∈ E, source vector v ∈ F m , and solution u : E → F m of (Ku)q = δq,p0 v, we
 have for every q ∈ E:
-λ
-
-2 dist(q,p0 )
+λ2 dist(q,p0 ) ∥uq ∥2 ≤
 
 2
-
-∥uq ∥ ≤
+c
 
  2
-2
-
-c
 
 ∥v∥2 ,
 
@@ -1637,10 +1657,9 @@ since wp = φ(p)up and (Ku)q = δq,p0 v with φ(p0 ) = λ0 = 1,
 ⟨w, Kλ w⟩ =
 
 X
+q
 
 φ(q) ⟨wq ,
-
-q
 
 X
 
@@ -1648,54 +1667,13 @@ Kq,p up ⟩ = φ(p0 ) ⟨wp0 , v⟩ = ⟨wp0 , v⟩.
 
 p
 
-By Cauchy–Schwarz, 2c ∥w∥2 ≤ ⟨wp0 , v⟩ ≤ ∥wp0 ∥∥v∥ ≤ ∥w∥∥v∥, whence ∥w∥2 ≤ (2/c)2 ∥v∥2 .
-Finally, λ2dist(q,p0 ) ∥uq ∥2 = ∥wq ∥2 ≤ ∥w∥2 ≤ (2/c)2 ∥v∥2 .
-Combining Theorem 6.3, Proposition 7.1, Lemma 7.2, and Theorem 7.3 produces our positive
-thermodynamic theorem:
-Theorem 7.4 (Thermodynamic N ′ -Uniform Physical-Shell Combes–Thomas Decay). Fix block
-scale L ≥ 1, dimension d ≥ 1, mass a > 0, and Balaban’s canonical weight w = Ld−2 . Set
-L2 − (L mod 2)
-Cup := max 1,
-,
-8
-!
-
-c :=
-
-min(1, a)
-,
-Cup
-
-Boff := 2d + a,
-
-R := max(1, L − 1),
-
-β
-and define β := 2Bcoff , δ := R(1+β)
-, and λ := (1 − δ)−1 > 1. Then uniformly for every coarse
-′
-lattice extent N ≥ 1 and every Nc ≥ 2:
-
-1. KL,Ld−2 ,a is uniformly coercive: c∥A∥2 ≤ ⟨A, KL,Ld−2 ,a A⟩ for all A ∈ Ω1 (ΛLN ′ ; su(Nc ));
-2. The tilt budget Boff (λR − 1) ≤ c/2 holds with exact rational λ > 1 independent of N ′ ;
-3. For every root bond p0 , source v ∈ su(Nc ), and bond q ∈ E,
-−1
-∥(KL,L
-d−2 ,a )q,p0 v∥ ≤
-
-2 −dist∞ (q,p0 )
-λ
-∥v∥.
-c
-
-Table 2 lists exact rational certificates generated by our zero-float Python suite and Figure 2
-visualizes the N ′ -uniform exponential envelope alongside a direct exact rational matrix-inversion
-check via SymPy LUsolve on d = 1, L = 2, N = 8 (Table 3).
 15
 
-Table 2: Exact rational N ′ -uniform Combes–Thomas certificates for KL,Ld−2 ,a at a = 1 (valid
-simultaneously for ALL N ′ ≥ 1). Every rational tilt base λ and tilt budget Boff (λR − 1) ≤ c/2 is
-verified in exact arithmetic over Q (zero floats).
+Table 2: Exact rational N ′ -uniform Combes–Thomas certificates for KL,Ld−2 ,a at a =
+1 (valid simultaneously for ALL N ′ ≥ 1). Every rational tilt base λ and tilt budget Boff (λR − 1) ≤ c/2 is verified in exact arithmetic over Q (zero floats); for L =
+8, the exact 20-digit rational fractions (11956613598179086417/192039089861590000000 in
+d = 3 and 7631516994664068871/122468155100790685056 in d = 4, stored verbatim in
+data/verification_certificates.json) are displayed with outward-safe upper bounds.
 (d, L)
 
 R
@@ -1741,9 +1719,9 @@ Budget Boff (λR − 1) ≤ c/2
 791/790 ≈ 1.00127
 
 1/2 ≤ 1/2 (exact)
-413/841 ≈ 0.4911 ≤ 1/2
-157129/636056 ≈ 0.2470 ≤ 1/4
-0.06226 ≤ 1/16
+413/841 < 0.4911 ≤ 1/2
+157129/636056 < 0.2471 ≤ 1/4
+< 0.06227 < 1/16 (exact in JSON)
 
 (4, 2)
 (4, 3)
@@ -1776,16 +1754,71 @@ Budget Boff (λR − 1) ≤ c/2
 1015/1014 ≈ 1.00099
 
 1/2 ≤ 1/2 (exact)
-675/1369 ≈ 0.4931 ≤ 1/2
-329679/1331000 ≈ 0.2477 ≤ 1/4
-0.06231 ≤ 1/16
+675/1369 < 0.4931 ≤ 1/2
+329679/1331000 < 0.2477 ≤ 1/4
+< 0.06232 < 1/16 (exact in JSON)
 
-Table 3: Direct exact rational matrix inversion (SymPy.Matrix.LUsolve) of K2,2−1 ,1 u = δ0 on
+Squaring the non-negative inequality 0 ≤ 2c ∥w∥2 ≤ ⟨wp0 , v⟩ and applying Cauchy–Schwarz directly
+in squared form (requiring no square roots in F ) yields
+
+
+c
+∥w∥2
+2
+
+2
+
+≤ ⟨wp0 , v⟩2 ≤ ∥wp0 ∥2 ∥v∥2 ≤ ∥w∥2 ∥v∥2 .
+
+If ∥w∥2 = 0, the bound is trivial; otherwise canceling ∥w∥2 > 0 and dividing by (c/2)2 > 0 gives
+∥w∥2 ≤ (2/c)2 ∥v∥2 . Finally, λ2dist(q,p0 ) ∥uq ∥2 = ∥wq ∥2 ≤ ∥w∥2 ≤ (2/c)2 ∥v∥2 .
+Combining Theorem 6.3, Proposition 7.1, Lemma 7.2, and Theorem 7.3 produces our positive
+thermodynamic theorem:
+Theorem 7.4 (Thermodynamic N ′ -Uniform Physical-Shell Combes–Thomas Decay). Fix block
+scale L ≥ 1, dimension d ≥ 1, mass a > 0, and Balaban’s canonical weight w = Ld−2 . Set
+L2 − (L mod 2)
+Cup := max 1,
+,
+8
+!
+
+c :=
+
+min(1, a)
+,
+Cup
+
+Boff := 2d + a,
+
+R := max(1, L − 1),
+
+β
+and define β := 2Bcoff , δ := R(1+β)
+, and λ := (1 − δ)−1 > 1. Then uniformly for every coarse
+lattice extent N ′ ≥ 1 and every Nc ≥ 2:
+
+1. KL,Ld−2 ,a is uniformly coercive: c∥A∥2 ≤ ⟨A, KL,Ld−2 ,a A⟩ for all A ∈ Ω1 (ΛLN ′ ; su(Nc ));
+2. The tilt budget Boff (λR − 1) ≤ c/2 holds with exact rational λ > 1 independent of N ′ ;
+3. For every root bond p0 , source v ∈ su(Nc ), and bond q ∈ E,
+−1
+∥(KL,L
+d−2 ,a )q,p0 v∥ ≤
+
+2 −dist∞ (q,p0 )
+λ
+∥v∥.
+c
+
+Table 2 lists exact rational certificates generated by our zero-float Python suite, Figure 2
+visualizes the d = 4 Combes–Thomas decay rate collapse and N ′ -uniform exponential decay
+envelopes, and Table 3 presents a direct exact rational matrix-inversion check via SymPy LUsolve
+on d = 1, L = 2, N = 8.
+
+16
+
+Table 3: Direct exact rational matrix inversion (SymPy.Matrix.LUsolve) of K2,2−1 ,1 u = δ0 on
 d = 1, L = 2, N = 8 (R = 1, Boff = 3, c = 1, λ = 7/6, amplitude 2/c = 2). Every entry satisfies
 λ2 dist(q,0) u2q ≤ 4 with large margin.
-
-8
-
 Site q
 
 0
@@ -1840,6 +1873,100 @@ Exact uq ∈ Q
 103/480
 0.250
 
+(a) N -uniform CT rate (d = 4, a = 1): O(L −3) collapse
+
+(b) N -uniform decay envelopes (d = 4, a = 1, w = L 2)
+
+0
+
+0
+
+10−2
+
+10−3
+
+10−4
+
+2
+
+4
+
+6
+
+8
+
+10
+
+∀ ≥ 1): c = 1.00, λ = 1.0556
+∀ ≥ 1): c = 1.00, λ = 1.0270
+L = 4 (∀N ≥ 1): c = 0.50, λ = 1.0091
+L=2 ( N
+
+d
+
+Kernel bound ‖(KL,−1w, a)q, p ‖op ≤ (2/c)λ −r
+
+Exponential decay rate θ(4, L, a = 1)
+
+0
+
+β ) (w = L − 2 )
+
+Optimal CT rate
+Lean 4 rational rate ln λrat (w = L d − 2)
+Unweighted rate (w = 1, d = 4): c = L −2
+1 ln(1 +
+R
+
+12
+
+14
+
+Block scale L (arbitrary coarse side N ≥ 1)
+
+16
+
+L=3 ( N
+
+0
+
+0
+
+100
+
+10−1
+0
+
+0
+
+0
+
+10
+
+20
+
+30
+
+40
+
+50
+
+Torus ℓ ∞ bond pseudometric r = dist∞(q, p0)
+
+60
+
+Figure 2: Thermodynamic N ′ -Uniform Combes–Thomas Exponential Decay in d = 4 (a = 1). (a)
+Decay rate versus block scale L: Under Balaban weight w = L2 , the machine-checked rational
+rate ln λrat closely tracks the optimal R1 ln(1 + β) uniformly for all coarse extents N ′ ≥ 1 (both
+decaying as O(L−3 ) due to the O(L2 ) Poincaré wall and range R = L − 1), strictly outperforming
+the unweighted w = 1 rate (c = L−2 ). (b) Decay envelopes versus distance: Certified N ′ −1
+∞ bond
+uniform exponential envelopes (2/c)λ−r for KL,L
+2 ,1 at fixed L ∈ {2, 3, 4} across torus ℓ
+pseudometric r = dist∞ (q, p0 ).
+
+8
+
 Formalization Boundary, Standalone Lean 4.36.0 Verification,
 and Zero-Float Audit
 
@@ -1858,144 +1985,6 @@ audit.py (confirming 0 floating-point literals, calls, or .evalf()) and verified
 machine-checked Lean 4 theorems, exact-rational Python/SymPy suites, and analytic Fourier
 proofs.
 
-8.1
-
-Reproducibility Commands
-
-Every artifact in this paper is reproduced from the accompanying MIT-licensed repository
-(https://github.com/lluiseriksson/poincare-walls-lattice-ym-v2) via:
-cd lean
-lean -DwarningAsError=true -o PoincareWallsCore.olean PoincareWallsCore.lean
-LEAN_PATH=. lean -DwarningAsError=true -o PoincareWalls.olean PoincareWalls.lean
-LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean
-cd ..
-python3 src/ast_zero_float_audit.py
-python3 src/exact_verify.py
-pytest -W error -v
-
-16
-
-(a) N -uniform Combes--Thomas rate (d = 4, a = 1) collapses as O(L(b)−3Thermodynamic
-)
-N -uniform decay envelopes (d = 4, a = 1, w = L 2)
-0
-
-β ) (w = L − 2 )
-
-Optimal CT rate
-Lean 4 rational rate ln λrat (w = L d − 2)
-Unweighted rate (w = 1, d = 4): c = L −2
-1 ln(1 +
-R
-
-∀ ≥ 1): c = 1.00, λ = 1.0556
-∀ ≥ 1): c = 1.00, λ = 1.0270
-L = 4 (∀N ≥ 1): c = 0.50, λ = 1.0091
-L=2 ( N
-L=3 ( N
-
-10−3
-
-10−4
-
-2
-
-4
-
-6
-
-8
-
-10
-
-12
-
-14
-
-Block scale L (arbitrary coarse side N ≥ 1)
-
-0
-
-0
-
-0
-
-100
-
-0
-
-10−2
-
-d
-
-Kernel bound ‖(KL,−1w, a)q, p ‖op ≤ (2/c)λ −r
-
-Exponential decay rate θ(4, L, a = 1)
-
-0
-
-10−1
-
-16
-
-0
-
-0
-
-10
-
-20
-
-30
-
-40
-
-50
-
-Torus ℓ ∞ bond distance r = dbond(q, p0)
-
-60
-
-Figure 2: N ′ -Uniform Combes–Thomas Exponential Decay. Left: Certified rational decay
-−1
-envelopes (2/c)λ−dist for KL,L
-d−2 ,1 in d = 3 and d = 4 at L = 2, 3, 4, valid uniformly for every
-−1
-coarse volume N ′ ≥ 1. Right: Exact rational Green-function column uq = (K2,2
-−1 ,1 )q,0 on
-d = 1, L = 2, N = 8 computed via SymPy LUsolve strictly beneath the certified Combes–Thomas
-envelope.
-
-9
-
-Conclusion
-
-We have completely resolved the flat and fluctuation-sector block-Poincaré problem on
-Ω1 (ΛN ; su(Nc )). First, reconciling the Version 1 normalization discrepancy, we proved that
-transverse averaging in Qavg is strictly necessary for the sharp contraction ∥Qavg A∥2 ≤ L2−d ∥A∥2 ,
-whereas the single-line sum Qline amplifies axial segments up to L∥A∥2 . Second, we established a
-complete two-sided dichotomy separating the two asymptotic limits: as the block scale L → ∞,
-weight-invariant kernel modes in Fluct ∩ ker Qavg ∩ ker Qline enforce an irremovable Θ(L2 ) wall
-(CP ≥ L(L + 2)/48 for all N ′ ≥ 1, CP ≥ L(L + 1)/12 and exact CP∗ = (4 sin2 (π/(2L)))−1 for even
-N ′ ) regardless of the coarse weight w ≥ 0; conversely, at any fixed block scale L with Balaban’s
-canonical weight w = Ld−2 , our constructive block-Neumann upper bound yields a dimensionand volume-independent coercivity constant Cupper = max(1, (L2 − (L mod 2))/8) (exact at
-L = 2 and L = 3) that drives a fully machine-checked, N ′ -uniform rational Combes–Thomas
-−1
-exponential decay bound for KL,L
-d−2 ,a . All algebraic and analytic mechanisms are self-contained,
-verified in standalone zero-Mathlib Lean 4.36.0 (40 audited theorems), and cross-checked with
-AST-audited zero-float exact rational arithmetic.
-
-References
-[1] Tadeusz Balaban. Propagators and renormalization transformations for lattice gauge theories.
-I. Communications in Mathematical Physics, 95:17–40, 1984.
-[2] Tadeusz Balaban. Averaging operations for lattice gauge theories. Communications in
-Mathematical Physics, 98:17–51, 1985.
-[3] Tadeusz Balaban. Renormalization group approach to lattice gauge field theories. I. Generation of effective actions in a small field approximation and a coupling constant renormalization
-in four dimensions. Communications in Mathematical Physics, 109:249–301, 1987.
-[4] Tadeusz Balaban. Convergent renormalization expansions for lattice gauge theories. Communications in Mathematical Physics, 119:243–285, 1988.
-[5] J. M. Combes and L. Thomas. Asymptotic behaviour of eigenfunctions for multiparticle
-Schrödinger operators. Communications in Mathematical Physics, 34:251–270, 1973.
 17
 
 Table 4: Exact formalization boundary for ARR-2026-3Q0VH7PMNV8C9VQE Version 2.
@@ -2094,6 +2083,54 @@ physical_shell_combes_thomas_Nprime_
 (Table 3)
 uniform
 
+8.1
+
+Reproducibility Commands
+
+Every artifact in this paper is reproduced from the accompanying MIT-licensed repository
+(https://github.com/lluiseriksson/poincare-walls-lattice-ym-v2) via:
+cd lean
+lean -DwarningAsError=true -o PoincareWallsCore.olean PoincareWallsCore.lean
+LEAN_PATH=. lean -DwarningAsError=true -o PoincareWalls.olean PoincareWalls.lean
+LEAN_PATH=. lean -DwarningAsError=true AuditAxioms.lean
+cd ..
+python3 src/ast_zero_float_audit.py
+python3 src/exact_verify.py
+pytest -W error -v
+
+9
+
+Conclusion
+
+We have completely resolved the flat and fluctuation-sector block-Poincaré problem on
+Ω1 (ΛN ; su(Nc )). First, reconciling the Version 1 normalization discrepancy, we proved that
+transverse averaging in Qavg is strictly necessary for the sharp contraction ∥Qavg A∥2 ≤ L2−d ∥A∥2 ,
+whereas the single-line sum Qline amplifies axial segments up to L∥A∥2 . Second, we established a
+complete two-sided dichotomy separating the two asymptotic limits: as the block scale L → ∞,
+weight-invariant kernel modes in Fluct ∩ ker Qavg ∩ ker Qline enforce an irremovable Θ(L2 ) wall
+(CP ≥ L(L + 2)/48 for all N ′ ≥ 1, CP ≥ L(L + 1)/12 and exact CP∗ = (4 sin2 (π/(2L)))−1 for even
+N ′ ) regardless of the coarse weight w ≥ 0; conversely, at any fixed block scale L with Balaban’s
+canonical weight w = Ld−2 , our constructive block-Neumann upper bound yields a dimensionand volume-independent coercivity constant Cupper = max(1, (L2 − (L mod 2))/8) (matching the
+exact full-space optimum 1 at L = 2, 3, and tightening to the exact optimum 1/2 at L = 2 for
+w ≥ 2d−1 or on Fluct) that drives a fully machine-checked, N ′ -uniform rational Combes–Thomas
+−1
+exponential decay bound for KL,L
+d−2 ,a . All algebraic and analytic mechanisms are self-contained,
+18
+
+verified in standalone zero-Mathlib Lean 4.36.0 (40 audited theorems), and cross-checked with
+AST-audited zero-float exact rational arithmetic.
+
+References
+[1] Tadeusz Balaban. Propagators and renormalization transformations for lattice gauge theories.
+I. Communications in Mathematical Physics, 95:17–40, 1984.
+[2] Tadeusz Balaban. Averaging operations for lattice gauge theories. Communications in
+Mathematical Physics, 98:17–51, 1985.
+[3] Tadeusz Balaban. Renormalization group approach to lattice gauge field theories. I. Generation of effective actions in a small field approximation and a coupling constant renormalization
+in four dimensions. Communications in Mathematical Physics, 109:249–301, 1987.
+[4] Tadeusz Balaban. Convergent renormalization expansions for lattice gauge theories. Communications in Mathematical Physics, 119:243–285, 1988.
+[5] J. M. Combes and L. Thomas. Asymptotic behaviour of eigenfunctions for multiparticle
+Schrödinger operators. Communications in Mathematical Physics, 34:251–270, 1973.
 [6] J. Dimock. The renormalization group according to Balaban. I. Small fields. Reviews in
 Mathematical Physics, 25(7):1330010, 2013.
 [7] Lluis Eriksson. A bijective proof of the rooted child-factorial catalan identity. AIRR.SCIENCE
@@ -2116,6 +2153,7 @@ AIRR.SCIENCE Record ARR-2026-2ZQ6F57N2H8MG91V, 2026.
 duality. Communications in Mathematical Physics, 107:319–329, 1986.
 [15] James Glimm and Arthur Jaffe. Quantum Physics: A Functional Integral Point of View.
 Springer-Verlag, New York, 2nd edition, 1987.
-18
+
+19
 
 
